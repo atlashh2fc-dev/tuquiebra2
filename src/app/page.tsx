@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ServiceIndex } from "@/components/sections/ServiceIndex";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { BenefitTabs } from "@/components/sections/BenefitTabs";
+import { Proceso } from "@/components/sections/Proceso";
 import { Estudio } from "@/components/sections/Estudio";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { faq, finalCta, midCta } from "@/lib/content/home";
@@ -31,6 +32,7 @@ export default function HomePage() {
       />
       <Hero />
       <ServiceIndex />
+      <Proceso />
       <CtaBand
         title={midCta.title}
         subtitle={midCta.subtitle}

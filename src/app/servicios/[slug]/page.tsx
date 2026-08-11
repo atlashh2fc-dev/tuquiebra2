@@ -9,6 +9,7 @@ import {
 } from "@/components/sections/ServiceSections";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PrimerNivel } from "@/components/sections/PrimerNivel";
+import { Proceso } from "@/components/sections/Proceso";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -63,6 +64,11 @@ export default async function ServicioPage({
       <ServiceHero service={service} />
       <LeySection service={service} />
       <ServiceBenefits service={service} />
+
+      {/* El flujo detalla específicamente la liquidación voluntaria, así que
+          solo se muestra en esa página. */}
+      {service.slug === "liquidacion-voluntaria" ? <Proceso /> : null}
+
       <CtaBand
         title={midCta.title}
         subtitle={midCta.subtitle}
