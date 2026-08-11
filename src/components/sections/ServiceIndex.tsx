@@ -129,7 +129,10 @@ export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean })
                           alt=""
                           fill
                           sizes="(min-width: 1024px) 46vw, 92vw"
-                          className="object-cover"
+                          /* Ligero rebaje de brillo y subida de contraste:
+                             unifica láminas de cielo claro con otras de
+                             sombra profunda dentro de la misma serie. */
+                          className="object-cover brightness-[0.86] contrast-[1.08] saturate-0"
                           style={{
                             opacity: selected ? 1 : 0,
                             transform: selected ? "scale(1)" : "scale(1.03)",
@@ -138,9 +141,17 @@ export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean })
                           }}
                           priority={i === 0}
                         />
+
+                        {/* Velo superior: garantiza que el contador se lea
+                            incluso sobre las láminas de cielo despejado. */}
                         <span
                           aria-hidden="true"
-                          className="absolute left-6 top-5 text-[11px] tabular-nums tracking-[0.2em] text-sand-400"
+                          className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-graphite-950/80 via-graphite-950/30 to-transparent"
+                        />
+
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-6 top-5 text-[11px] tabular-nums tracking-[0.2em] text-sand-200"
                         >
                           0{i + 1} / 04
                         </span>

@@ -41,7 +41,7 @@ export const services: Service[] = [
     cardDescription:
       "La Liquidación Voluntaria es un proceso iniciado por el deudor, ya sea una empresa o una persona con dificultades financieras, para resolver problemas de insolvencia o sobreendeudamiento. Ofrecemos apoyo y asesoría durante todo el proceso.",
     cardImage: "/images/servicios/liquidacion-voluntaria.jpg",
-    plate: "/images/plates/servicio-01.svg",
+    plate: "/images/plates/servicio-01.png",
     heroTitleLines: [
       "Te asesoramos en el proceso de",
       "Liquidación Voluntaria de tu Empresa",
@@ -108,7 +108,7 @@ export const services: Service[] = [
     cardDescription:
       "La Liquidación Forzosa es un procedimiento dirigido por acreedores bajo supervisión de la Superintendencia debido a la insolvencia grave del deudor. Proporcionamos soluciones para restaurar la estabilidad financiera en estas circunstancias.",
     cardImage: "/images/servicios/liquidacion-forzosa.jpg",
-    plate: "/images/plates/servicio-02.svg",
+    plate: "/images/plates/servicio-02.png",
     heroTitleLines: ["Te respaldamos ante un proceso de Liquidación Forzosa"],
     heroSubtitleLines: [
       "Nuestro equipo de abogados especialistas en liquidaciones",
@@ -171,7 +171,7 @@ export const services: Service[] = [
     cardDescription:
       "La reorganización es una alternativa valiosa para empresas endeudadas con activos y recursos rescatables, evitando la liquidación forzosa o la quiebra. Nuestro estudio te puede ayudar rápidamente en la recuperación financiera de tu empresa.",
     cardImage: "/images/servicios/reorganizacion.jpg",
-    plate: "/images/plates/servicio-03.svg",
+    plate: "/images/plates/servicio-03.png",
     heroTitleLines: [
       "Te guiamos y acompañamos en la Reorganización de tu Empresa",
     ],
@@ -237,7 +237,7 @@ export const services: Service[] = [
     cardDescription:
       "La tercería es un procedimiento que protege los derechos e intereses de una persona o empresa sobre los bienes de un deudor en procesos de reorganización o liquidación. Entregamos asesoría sólida y efectiva para garantizar esta protección.",
     cardImage: "/images/servicios/terceria-bienes.jpg",
-    plate: "/images/plates/servicio-04.svg",
+    plate: "/images/plates/servicio-04.png",
     heroTitleLines: [
       "Te defendemos y protegemos",
       "tus bienes en caso de embargo",
