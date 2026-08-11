@@ -125,11 +125,19 @@ export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean })
                   alt=""
                   fill
                   sizes="15rem"
-                  className="object-cover grayscale transition-opacity duration-500"
-                  style={{ opacity: active === i ? 1 : 0 }}
+                  /* La imagen entra en gris y recupera el color al quedar
+                     activa: el color es la recompensa de la interacción. */
+                  className="object-cover transition-[opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  style={{
+                    opacity: active === i ? 1 : 0,
+                    filter: active === i ? "grayscale(0)" : "grayscale(1)",
+                  }}
                 />
               ))}
-              <div className="absolute inset-0 bg-graphite-950/40" />
+              <div
+                className="absolute inset-0 bg-graphite-950 transition-opacity duration-700"
+                style={{ opacity: active === null ? 0.45 : 0.14 }}
+              />
             </div>
           </div>
         </div>

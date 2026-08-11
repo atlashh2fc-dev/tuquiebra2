@@ -38,9 +38,9 @@ export default function BlogPage() {
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 10rem, 92vw"
-                        className="object-cover grayscale transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        className="object-cover grayscale transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:grayscale-0"
                       />
-                      <div className="absolute inset-0 bg-graphite-950/30" />
+                      <div className="absolute inset-0 bg-graphite-950/30 transition-opacity duration-700 group-hover:opacity-0" />
                     </div>
 
                     <div>

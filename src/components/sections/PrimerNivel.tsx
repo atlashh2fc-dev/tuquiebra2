@@ -33,7 +33,7 @@ export function PrimerNivel() {
                     alt=""
                     fill
                     sizes="56px"
-                    className="object-cover grayscale transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                    className="object-cover grayscale transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:grayscale-0"
                   />
                 </div>
                 <h3 className="mt-6 text-[11px] uppercase tracking-[0.18em] text-sand-300">

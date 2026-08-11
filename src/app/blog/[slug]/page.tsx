@@ -73,14 +73,14 @@ function BlockRenderer({ block, index }: { block: Block; index: number }) {
   if (block.type === "image") {
     return (
       <Rise>
-        <figure className="my-11 overflow-hidden rounded-[3px] border border-sand-100/10">
+        <figure className="group my-11 overflow-hidden rounded-[3px] border border-sand-100/10">
           <Image
             src={block.src}
             alt={block.alt}
             width={1200}
             height={900}
             sizes="(min-width: 1024px) 44rem, 92vw"
-            className="h-auto w-full object-cover grayscale"
+            className="h-auto w-full object-cover grayscale transition-[filter] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:grayscale-0"
             priority={index === 0}
           />
         </figure>
