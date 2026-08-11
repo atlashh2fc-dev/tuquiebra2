@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tu Quiebra 2.0 — sistema de diseño
+   Paleta de marca: negro profundo + dorado #E1BB66 (tomado del logo).
+------------------------------------------------------------------- */
+
+@theme {
+  --color-ink-950: #08080a;
+  --color-ink-900: #0c0c0f;
+  --color-ink-850: #111116;
+  --color-ink-800: #16161c;
+  --color-ink-700: #1e1e26;
+  --color-ink-600: #2a2a34;
+  --color-ink-500: #3a3a46;
+
+  --color-gold-50: #fbf5e6;
+  --color-gold-200: #f0dcae;
+  --color-gold-300: #e9cf8f;
+  --color-gold-400: #e1bb66;
+  --color-gold-500: #d0a54a;
+  --color-gold-600: #b1873a;
+  --color-gold-700: #8a672c;
+
+  --color-bone-50: #fbfaf8;
+  --color-bone-100: #f4f2ee;
+  --color-bone-200: #e6e3dc;
+  --color-bone-400: #a6a29a;
+  --color-bone-500: #83807a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --header-h: 76px;
+  color-scheme: dark;
+}
+
+* {
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-bone-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-ink-950);
+}
+
+/* Scrollbar sobrio, coherente con la paleta */
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: var(--color-ink-600) var(--color-ink-950);
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------------------------- Utilidades ---------------------------- */
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Texto con degradado dorado, usado en cifras y acentos */
+@utility text-gold-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-gold-200) 0%,
+    var(--color-gold-400) 45%,
+    var(--color-gold-600) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Borde hairline dorado translúcido */
+@utility ring-hairline {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-gold-400) 22%, transparent);
+}
+
+@utility surface-card {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-ink-800) 92%, var(--color-gold-400) 8%) 0%,
+    var(--color-ink-900) 62%
+  );
+  border: 1px solid color-mix(in oklab, var(--color-bone-100) 8%, transparent);
+}
+
+/* Línea divisoria con fundido a los extremos */
+@utility rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-gold-400) 40%, transparent),
+    transparent
+  );
+}
+
+/* ------------------------- Microinteracciones ------------------------ */
+
+/* Subrayado que crece desde la izquierda en los enlaces del menú */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  background: var(--color-gold-400);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Brillo diagonal que recorre los botones sólidos al pasar el cursor */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.btn-sheen:hover::before {
+  transform: translateX(120%);
+}
+
+/* Halo dorado que sigue al cursor dentro de una card */
+.hover-spot {
+  position: relative;
+}
+.hover-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--color-gold-400) 14%, transparent),
+    transparent 70%
+  );
+}
+.hover-spot:hover::after {
+  opacity: 1;
+}
+
+/* Grano sutil sobre fondos oscuros, evita el banding en los degradados */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquesina de la barra de anuncios */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+
+/* Latido del botón flotante de WhatsApp */
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-gold-400) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+.animate-soft-pulse {
+  animation: soft-pulse 2.8s ease-out infinite;
+}
+
+/* ---------------------------- Accesibilidad -------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
