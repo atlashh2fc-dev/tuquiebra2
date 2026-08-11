@@ -102,10 +102,22 @@ export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean })
             })}
 
             <Rise delay={280}>
-              <p className="mt-7 max-w-xs text-[12.5px] leading-relaxed text-sand-600">
-                Cada procedimiento de la Ley 20.720 responde a una situación
-                distinta. Recorre el índice para ver cuál corresponde a la tuya.
-              </p>
+              <div className="mt-7 max-w-xs">
+                <p className="text-[12.5px] leading-relaxed text-sand-600">
+                  Cada procedimiento de la Ley 20.720 responde a una situación
+                  distinta.
+                </p>
+                <Link
+                  href="/servicios"
+                  className="group mt-3.5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sand-400 transition-colors duration-400 hover:text-sand-100"
+                >
+                  Compararlos
+                  <span aria-hidden="true" className="arrow-swap">
+                    <span>→</span>
+                    <span>→</span>
+                  </span>
+                </Link>
+              </div>
             </Rise>
           </div>
 

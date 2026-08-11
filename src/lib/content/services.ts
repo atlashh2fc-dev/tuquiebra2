@@ -17,6 +17,17 @@ export type Service = {
   cardImage: string;
   /** Lámina arquitectónica vectorial, usada como imagen principal. */
   plate: string;
+  /**
+   * Ejes de comparación de la página /servicios. No son contenido nuevo:
+   * cada valor está extraído de la descripción literal del sitio original,
+   * resumido para poder confrontarse en una matriz.
+   */
+  matriz: {
+    quienInicia: string;
+    aplicaA: string;
+    objetivo: string;
+    resultado: string;
+  };
   heroTitleLines: string[];
   heroSubtitleLines: string[];
   heroKicker: string;
@@ -42,6 +53,12 @@ export const services: Service[] = [
       "La Liquidación Voluntaria es un proceso iniciado por el deudor, ya sea una empresa o una persona con dificultades financieras, para resolver problemas de insolvencia o sobreendeudamiento. Ofrecemos apoyo y asesoría durante todo el proceso.",
     cardImage: "/images/servicios/liquidacion-voluntaria.jpg",
     plate: "/images/plates/servicio-01.png",
+    matriz: {
+      quienInicia: "El deudor",
+      aplicaA: "Empresas y personas con dificultades financieras",
+      objetivo: "Resolver insolvencia o sobreendeudamiento",
+      resultado: "Liquidación de bienes y eliminación de deudas",
+    },
     heroTitleLines: [
       "Te asesoramos en el proceso de",
       "Liquidación Voluntaria de tu Empresa",
@@ -109,6 +126,12 @@ export const services: Service[] = [
       "La Liquidación Forzosa es un procedimiento dirigido por acreedores bajo supervisión de la Superintendencia debido a la insolvencia grave del deudor. Proporcionamos soluciones para restaurar la estabilidad financiera en estas circunstancias.",
     cardImage: "/images/servicios/liquidacion-forzosa.jpg",
     plate: "/images/plates/servicio-02.png",
+    matriz: {
+      quienInicia: "Los acreedores",
+      aplicaA: "Empresa deudora con cese de pagos",
+      objetivo: "Defenderse u oponerse a la demanda",
+      resultado: "Oposición legal o reorganización alternativa",
+    },
     heroTitleLines: ["Te respaldamos ante un proceso de Liquidación Forzosa"],
     heroSubtitleLines: [
       "Nuestro equipo de abogados especialistas en liquidaciones",
@@ -172,6 +195,12 @@ export const services: Service[] = [
       "La reorganización es una alternativa valiosa para empresas endeudadas con activos y recursos rescatables, evitando la liquidación forzosa o la quiebra. Nuestro estudio te puede ayudar rápidamente en la recuperación financiera de tu empresa.",
     cardImage: "/images/servicios/reorganizacion.jpg",
     plate: "/images/plates/servicio-03.png",
+    matriz: {
+      quienInicia: "La empresa deudora",
+      aplicaA: "Personas jurídicas y naturales de Primera Categoría",
+      objetivo: "Evitar la liquidación y seguir operando",
+      resultado: "Acuerdo de reorganización y continuidad",
+    },
     heroTitleLines: [
       "Te guiamos y acompañamos en la Reorganización de tu Empresa",
     ],
@@ -238,6 +267,12 @@ export const services: Service[] = [
       "La tercería es un procedimiento que protege los derechos e intereses de una persona o empresa sobre los bienes de un deudor en procesos de reorganización o liquidación. Entregamos asesoría sólida y efectiva para garantizar esta protección.",
     cardImage: "/images/servicios/terceria-bienes.jpg",
     plate: "/images/plates/servicio-04.png",
+    matriz: {
+      quienInicia: "El tercerista",
+      aplicaA: "Personas jurídicas y naturales de Primera Categoría",
+      objetivo: "Proteger bienes embargados por deudas ajenas",
+      resultado: "Suspensión del remate y devolución de los bienes",
+    },
     heroTitleLines: [
       "Te defendemos y protegemos",
       "tus bienes en caso de embargo",
