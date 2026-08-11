@@ -114,7 +114,7 @@ export const estudio = {
   ],
   cta: { label: "SOLICITAR ASESORÍA", href: "/contacto" },
   teamLink: { label: "¡Conoce a nuestro equipo!" },
-  image: "/images/estudio.png",
+  image: "/images/plates/estudio.svg",
 } as const;
 
 export type Faq = { question: string; answer: string[] };

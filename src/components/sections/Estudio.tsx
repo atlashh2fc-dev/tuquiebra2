@@ -13,16 +13,14 @@ export function Estudio() {
         <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20">
           {/* La imagen avanza más lento que el texto al scrollear */}
           <Parallax distance={34}>
-            <div className="group relative overflow-hidden rounded-[3px] border border-sand-100/10">
+            <div className="group relative aspect-4/5 overflow-hidden rounded-[3px] border border-sand-100/10">
               <Image
                 src={estudio.image}
                 alt="Nuestro estudio"
-                width={900}
-                height={760}
+                fill
                 sizes="(min-width: 1024px) 40vw, 92vw"
-                className="h-full w-full scale-105 object-cover grayscale transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] group-hover:grayscale-0"
+                className="scale-105 object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.09]"
               />
-              <div className="absolute inset-0 bg-graphite-950/25 transition-opacity duration-700 group-hover:opacity-0" />
             </div>
           </Parallax>
 

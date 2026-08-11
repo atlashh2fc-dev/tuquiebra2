@@ -2,41 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useState } from "react";
 import { services } from "@/lib/content/services";
 import { servicesSection } from "@/lib/content/home";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Rise } from "@/components/motion/TextReveal";
 
 /**
- * Los servicios se presentan como un índice numerado, no como una grilla de
- * tarjetas: es el gesto que distingue a un estudio jurídico de una landing.
+ * Módulo de servicios en dos columnas.
  *
- * En escritorio se reserva una banda a la derecha —vacía mientras no haya
- * nada bajo el cursor— donde aparece la imagen del servicio activo. La
- * lámina se desliza verticalmente hasta centrarse en la fila, pero nunca
- * invade la columna de texto.
+ * La lista de la izquierda es compacta y el panel de la derecha muestra el
+ * servicio activo. Todo el módulo entra en una pantalla, así que no hay
+ * desfase posible entre la imagen y el scroll: el problema se elimina por
+ * construcción en vez de compensarse con JavaScript.
+ *
+ * Los cuatro paneles permanecen en el DOM —solo se ocultan— para que los
+ * buscadores lean las cuatro descripciones y el módulo funcione sin JS.
  */
-const PLATE_W = 15; // rem
-const PLATE_H = 11.5; // rem
-
 export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean }) {
-  const [active, setActive] = useState<number | null>(null);
-  const [plateTop, setPlateTop] = useState(0);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  const onEnter = useCallback((i: number, el: HTMLElement) => {
-    const list = listRef.current;
-    if (!list) return;
-    const rowTop = el.offsetTop;
-    const rowH = el.offsetHeight;
-    const plateH = PLATE_H * 16;
-    // Se centra en la fila y se mantiene dentro de los límites de la lista.
-    const raw = rowTop + rowH / 2 - plateH / 2;
-    const max = list.offsetHeight - plateH;
-    setPlateTop(Math.max(0, Math.min(raw, Math.max(0, max))));
-    setActive(i);
-  }, []);
+  const [active, setActive] = useState(0);
 
   return (
     <section id="servicios" className="relative bg-graphite-900 py-20 lg:py-28">
@@ -50,96 +34,148 @@ export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean })
         )}
 
         <div
-          ref={listRef}
-          className="relative border-t border-sand-100/8"
-          style={{ marginTop: hideHeading ? 0 : "3.5rem" }}
-          onMouseLeave={() => setActive(null)}
+          className={`grid gap-10 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] lg:gap-16 ${
+            hideHeading ? "" : "mt-14"
+          }`}
         >
-          {services.map((service, i) => (
-            <Rise key={service.slug} delay={i * 70}>
-              <article
-                className="index-row group border-b border-sand-100/8"
-                data-active={active === i || undefined}
-                onMouseEnter={(e) => onEnter(i, e.currentTarget)}
-              >
-                <Link
-                  href={`/servicios/${service.slug}`}
-                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-5 gap-y-3 py-7 lg:grid-cols-[2.5rem_minmax(0,0.95fr)_minmax(0,1.05fr)_var(--plate-col)] lg:gap-x-8 lg:py-8"
-                  style={{ ["--plate-col" as string]: `${PLATE_W + 1.5}rem` }}
-                >
-                  <span
-                    className={`text-[12px] transition-colors duration-500 ${
-                      active === i ? "text-sand-200" : "text-sand-600"
-                    }`}
+          {/* Columna izquierda: índice */}
+          <div
+            role="tablist"
+            aria-label="Servicios"
+            aria-orientation="vertical"
+            className="flex flex-col border-t border-sand-100/8"
+          >
+            {services.map((service, i) => {
+              const selected = active === i;
+              return (
+                <Rise key={service.slug} delay={i * 60}>
+                  <button
+                    role="tab"
+                    type="button"
+                    id={`svc-tab-${service.slug}`}
+                    aria-selected={selected}
+                    aria-controls={`svc-panel-${service.slug}`}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                    className="group relative flex w-full items-center gap-5 border-b border-sand-100/8 py-5 text-left"
                   >
-                    0{i + 1}
-                  </span>
+                    {/* Filete que se dibuja bajo la fila activa */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 bottom-[-1px] h-px origin-left bg-sand-300 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        selected ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
 
-                  <div className="lg:pr-4">
-                    <h3
-                      className={`font-display text-[1.3rem] leading-tight transition-[color,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] lg:text-[1.5rem] ${
-                        active === i
-                          ? "translate-x-1.5 text-sand-50"
-                          : "translate-x-0 text-sand-200"
+                    <span
+                      className={`w-6 shrink-0 text-[12px] tabular-nums transition-colors duration-500 ${
+                        selected ? "text-sand-200" : "text-sand-600"
+                      }`}
+                    >
+                      0{i + 1}
+                    </span>
+
+                    <span
+                      className={`font-display text-[1.15rem] leading-tight transition-[color,transform] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] lg:text-[1.3rem] ${
+                        selected
+                          ? "translate-x-1 text-sand-50"
+                          : "translate-x-0 text-sand-400 group-hover:text-sand-200"
                       }`}
                     >
                       {service.cardTitle}
-                    </h3>
-
-                    <span className="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sand-500 transition-colors duration-500 group-hover:text-sand-200">
-                      {servicesSection.cta}
-                      <span aria-hidden="true" className="arrow-swap">
-                        <span>→</span>
-                        <span>→</span>
-                      </span>
                     </span>
-                  </div>
 
-                  <p className="col-span-2 text-[13px] leading-relaxed text-sand-600 lg:col-span-1 lg:col-start-3">
-                    {service.cardDescription}
-                  </p>
-                </Link>
-              </article>
+                    <span
+                      aria-hidden="true"
+                      className={`ml-auto text-[13px] transition-all duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        selected
+                          ? "translate-x-0 text-sand-300 opacity-100"
+                          : "-translate-x-2 text-sand-600 opacity-0"
+                      }`}
+                    >
+                      →
+                    </span>
+                  </button>
+                </Rise>
+              );
+            })}
+
+            <Rise delay={280}>
+              <p className="mt-7 max-w-xs text-[12.5px] leading-relaxed text-sand-600">
+                Cada procedimiento de la Ley 20.720 responde a una situación
+                distinta. Recorre el índice para ver cuál corresponde a la tuya.
+              </p>
             </Rise>
-          ))}
-
-          {/* Banda reservada: la lámina vive dentro de la lista y nunca
-              se superpone al texto porque la grilla le cede su columna. */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 z-10 hidden lg:block"
-            style={{
-              width: `${PLATE_W}rem`,
-              height: `${PLATE_H}rem`,
-              transform: `translateY(${plateTop}px)`,
-              opacity: active === null ? 0 : 1,
-              transition:
-                "transform .7s cubic-bezier(.16,1,.3,1), opacity .45s cubic-bezier(.16,1,.3,1)",
-            }}
-          >
-            <div className="relative h-full w-full overflow-hidden rounded-[3px] border border-sand-100/12">
-              {services.map((service, i) => (
-                <Image
-                  key={service.slug}
-                  src={service.cardImage}
-                  alt=""
-                  fill
-                  sizes="15rem"
-                  /* La imagen entra en gris y recupera el color al quedar
-                     activa: el color es la recompensa de la interacción. */
-                  className="object-cover transition-[opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  style={{
-                    opacity: active === i ? 1 : 0,
-                    filter: active === i ? "grayscale(0)" : "grayscale(1)",
-                  }}
-                />
-              ))}
-              <div
-                className="absolute inset-0 bg-graphite-950 transition-opacity duration-700"
-                style={{ opacity: active === null ? 0.45 : 0.14 }}
-              />
-            </div>
           </div>
+
+          {/* Columna derecha: panel del servicio activo */}
+          <Rise delay={120}>
+            <div className="relative">
+              {services.map((service, i) => {
+                const selected = active === i;
+                return (
+                  <div
+                    key={service.slug}
+                    role="tabpanel"
+                    id={`svc-panel-${service.slug}`}
+                    aria-labelledby={`svc-tab-${service.slug}`}
+                    className={selected ? "block" : "hidden"}
+                  >
+                    <article className="glass overflow-hidden rounded-[3px]">
+                      <div className="relative aspect-16/9 overflow-hidden">
+                        <Image
+                          src={service.plate}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 46vw, 92vw"
+                          className="object-cover"
+                          style={{
+                            opacity: selected ? 1 : 0,
+                            transform: selected ? "scale(1)" : "scale(1.03)",
+                            transition:
+                              "opacity .8s cubic-bezier(.16,1,.3,1), transform 1.2s cubic-bezier(.16,1,.3,1)",
+                          }}
+                          priority={i === 0}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-6 top-5 text-[11px] tabular-nums tracking-[0.2em] text-sand-400"
+                        >
+                          0{i + 1} / 04
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 h-px bg-sand-100/12"
+                        />
+                      </div>
+
+                      <div className="p-7 lg:p-9">
+                        <h3 className="font-display text-[1.35rem] leading-tight text-sand-50 lg:text-[1.55rem]">
+                          {service.cardTitle}
+                        </h3>
+
+                        <p className="mt-5 max-w-xl text-body text-sand-500">
+                          {service.cardDescription}
+                        </p>
+
+                        <Link
+                          href={`/servicios/${service.slug}`}
+                          className="group mt-8 inline-flex items-center gap-2.5 rounded-[2px] border border-sand-100/16 px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-sand-200 transition-colors duration-500 hover:border-sand-200/45 hover:bg-sand-100/4 hover:text-sand-50"
+                        >
+                          {servicesSection.cta}
+                          <span aria-hidden="true" className="arrow-swap">
+                            <span>→</span>
+                            <span>→</span>
+                          </span>
+                        </Link>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+          </Rise>
         </div>
       </div>
     </section>

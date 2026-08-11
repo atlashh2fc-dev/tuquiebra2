@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" role="img">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0.35" y2="1">
+    <stop offset="0" stop-color="#1c2129"/>
+    <stop offset="0.55" stop-color="#12161c"/>
+    <stop offset="1" stop-color="#0b0d11"/>
+  </linearGradient>
+  <linearGradient id="lightwash" x1="1" y1="0" x2="0.1" y2="0.9">
+    <stop offset="0" stop-color="#e8e3d8" stop-opacity="0.16"/>
+    <stop offset="0.45" stop-color="#e8e3d8" stop-opacity="0.04"/>
+    <stop offset="1" stop-color="#e8e3d8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="slabA" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#2b323c"/>
+    <stop offset="1" stop-color="#171b22"/>
+  </linearGradient>
+  <linearGradient id="slabB" x1="0" y1="0" x2="1" y2="0.4">
+    <stop offset="0" stop-color="#222831"/>
+    <stop offset="1" stop-color="#12161c"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#cfc7b8" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#cfc7b8" stop-opacity="0.05"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#3a424e" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#12161c" stop-opacity="0.9"/>
+  </linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/>
+    <feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="1400" height="1000" fill="url(#sky)"/><g opacity="0.95"><rect x="150" y="150" width="430" height="300" fill="url(#slabB)"/><rect x="150" y="150" width="430" height="1.5" fill="#cfc7b8" opacity="0.42"/><rect x="150" y="150" width="1.5" height="300" fill="#cfc7b8" opacity="0.20"/></g><g opacity="0.89"><rect x="330" y="300" width="430" height="300" fill="url(#slabA)"/><rect x="330" y="300" width="430" height="1.5" fill="#cfc7b8" opacity="0.36"/><rect x="330" y="300" width="1.5" height="300" fill="#cfc7b8" opacity="0.17"/></g><g opacity="0.83"><rect x="520" y="200" width="430" height="300" fill="url(#glass)"/><rect x="520" y="200" width="430" height="1.5" fill="#cfc7b8" opacity="0.30"/><rect x="520" y="200" width="1.5" height="300" fill="#cfc7b8" opacity="0.14"/></g><g opacity="0.77"><rect x="700" y="380" width="430" height="300" fill="url(#slabB)"/><rect x="700" y="380" width="430" height="1.5" fill="#cfc7b8" opacity="0.24"/><rect x="700" y="380" width="1.5" height="300" fill="#cfc7b8" opacity="0.11"/></g><g opacity="0.71"><rect x="880" y="240" width="400" height="300" fill="url(#slabA)"/><rect x="880" y="240" width="400" height="1.5" fill="#cfc7b8" opacity="0.18"/><rect x="880" y="240" width="1.5" height="300" fill="#cfc7b8" opacity="0.08"/></g><rect x="70" y="140" width="1260" height="1" fill="#cfc7b8" opacity="0.07"/><rect x="70" y="350" width="1260" height="1" fill="#cfc7b8" opacity="0.07"/><rect x="70" y="560" width="1260" height="1" fill="#cfc7b8" opacity="0.07"/><rect x="70" y="770" width="1260" height="1" fill="#cfc7b8" opacity="0.07"/><rect width="1400" height="1000" fill="url(#lightwash)"/><rect width="1400" height="1000" filter="url(#grain)" opacity="0.05" style="mix-blend-mode:overlay"/></svg>

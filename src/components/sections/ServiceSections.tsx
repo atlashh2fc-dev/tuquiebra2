@@ -83,15 +83,14 @@ export function ServiceHero({ service }: { service: Service }) {
         <Rise delay={200}>
           <div className="group relative overflow-hidden rounded-[3px] border border-sand-100/10">
             <Image
-              src={service.cardImage}
-              alt={service.cardTitle}
-              width={900}
-              height={640}
+              src={service.plate}
+              alt=""
+              width={1400}
+              height={1000}
               priority
               sizes="(min-width: 1024px) 38vw, 92vw"
-              className="h-full w-full object-cover grayscale transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:grayscale-0"
+              className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-0 bg-graphite-950/35 transition-opacity duration-700 group-hover:opacity-0" />
           </div>
         </Rise>
       </div>
