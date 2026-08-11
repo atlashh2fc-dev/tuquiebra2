@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { contact } from "@/lib/site";
 import { hero } from "@/lib/content/home";
 import { ButtonLink, WhatsAppIcon } from "@/components/ui/Button";
@@ -16,18 +17,44 @@ const facts = [
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-graphite-900 pt-[calc(var(--header-h)+56px)] lg:pt-[calc(var(--header-h)+84px)]">
-      <BaseGrid />
-      <SpotlightGrid radius={420} intensity={3.2} />
+      <Image
+        src="/images/hero-architecture.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="pointer-events-none object-cover object-[72%_center] opacity-90"
+        aria-hidden="true"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            "linear-gradient(90deg, #0b0d10 0%, rgba(11,13,16,.97) 34%, rgba(11,13,16,.76) 63%, rgba(11,13,16,.38) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(11,13,16,.36) 0%, transparent 34%, rgba(11,13,16,.48) 100%)",
+        }}
+      />
+
+      <BaseGrid className="z-[2] opacity-55" />
+      <SpotlightGrid className="z-[3]" radius={420} intensity={2.4} />
 
       {/* Cifra de fondo: escala gráfica sin necesidad de agrandar el titular */}
       <span
         aria-hidden="true"
-        className="numeral pointer-events-none absolute -right-6 -top-4 hidden text-[19rem] lg:block"
+        className="numeral pointer-events-none absolute -right-6 -top-4 z-[4] hidden text-[19rem] lg:block"
       >
         20
       </span>
 
-      <div className="container-x relative grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20 lg:pb-20">
+      <div className="container-x relative z-10 grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20 lg:pb-20">
         <div className="max-w-3xl">
           <Rise>
             <span className="label inline-flex items-center gap-2.5 rounded-[2px] border border-sand-100/10 bg-sand-100/4 px-3 py-2 text-sand-400">
@@ -113,7 +140,7 @@ export function Hero() {
         </Rise>
       </div>
 
-      <div className="h-px w-full bg-sand-100/8" />
+      <div className="relative z-10 h-px w-full bg-sand-100/8" />
     </section>
   );
 }
