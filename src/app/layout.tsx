@@ -1,28 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { contact, site } from "@/lib/site";
-
-/* Grotesca neutral para interfaz y cuerpo. */
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-inter-tight",
-  display: "swap",
-});
-
-/* Serif de alto contraste, un solo peso: obliga a construir la jerarquía
-   con escala y color en vez de con negritas. */
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -85,7 +67,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" className={`${interTight.variable} ${instrument.variable}`}>
+    <html lang="es-CL">
       <body className="antialiased">
         <script
           type="application/ld+json"

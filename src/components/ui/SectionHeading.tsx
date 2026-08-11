@@ -51,7 +51,7 @@ export function SectionHeading({
       <TextReveal
         as={as}
         lines={titleLines}
-        className="font-display text-title font-normal text-sand-100"
+        className="font-display text-title text-sand-100"
         lineClassName={accentLast ? "[&:last-child>span]:text-sand-300" : ""}
         delay={60}
       />

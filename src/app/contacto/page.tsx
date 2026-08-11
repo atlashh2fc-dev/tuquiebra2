@@ -52,7 +52,7 @@ export default function ContactoPage() {
           <TextReveal
             as="h1"
             lines={[contacto.title]}
-            className="font-display text-display font-normal text-balance text-sand-100"
+            className="font-display text-display text-balance text-sand-100"
           />
 
           <div className="rule-fade mt-6 w-24" />

@@ -44,7 +44,7 @@ export function ServiceHero({ service }: { service: Service }) {
           <TextReveal
             as="h1"
             lines={service.heroTitleLines}
-            className="mt-6 font-display text-display font-normal text-sand-100"
+            className="mt-6 font-display text-display text-sand-100"
             lineClassName={
               service.heroTitleLines.length > 1 ? "[&:last-child>span]:text-sand-300" : ""
             }
@@ -123,7 +123,7 @@ export function LeySection({ service }: { service: Service }) {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <TextReveal
               lines={[service.leyTitle]}
-              className="font-display text-title font-normal text-sand-100"
+              className="font-display text-title text-sand-100"
             />
             <div className="rule-fade mt-6 w-20" />
             <Rise delay={120}>

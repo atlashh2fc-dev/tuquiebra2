@@ -29,19 +29,28 @@
   --color-sand-600: #7c7568;
   --color-sand-700: #5c574e;
 
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  /*
+    Misma familia que barbaycia.cl: el stack nativo de Apple. No hay webfont
+    que descargar, el texto pinta en el primer frame y en macOS/iOS resuelve
+    a SF Pro. Se añaden los equivalentes de Windows y Android como respaldo.
+  */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-display: var(--font-sans);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Escala tipográfica contenida: el salto H1→cuerpo es 2,8× y no 4,3× */
-  --text-display: clamp(2.25rem, 4.4vw, 3.25rem);
-  --text-display--line-height: 1.06;
-  --text-display--letter-spacing: -0.022em;
+  /* Escala contenida. Al ser una grotesca a peso 600 —y no una serif a 400—
+     los titulares pesan más, así que se recortan respecto a la versión serif. */
+  --text-display: clamp(2rem, 3.9vw, 2.9rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.015em;
 
-  --text-title: clamp(1.5rem, 2.5vw, 1.95rem);
-  --text-title--line-height: 1.16;
-  --text-title--letter-spacing: -0.018em;
+  --text-title: clamp(1.4rem, 2.3vw, 1.8rem);
+  --text-title--line-height: 1.18;
+  --text-title--letter-spacing: -0.012em;
 
   --text-subtitle: 1.0625rem;
   --text-subtitle--line-height: 1.4;
@@ -79,9 +88,19 @@ body {
   color: var(--color-sand-100);
   font-family: var(--font-sans);
   font-size: var(--text-body);
+  font-feature-settings: "liga" 1, "kern" 1;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+/*
+  Sin serif, la jerarquía la marca el peso: los titulares van a 600 y el
+  resto del sitio se mantiene en 400/500. El tracking se anula porque SF Pro
+  ya trae su propio ajuste óptico por tamaño.
+*/
+.font-display {
+  font-weight: 600;
 }
 
 ::selection {
@@ -168,8 +187,9 @@ body {
 /* Cifra de gran tamaño usada como capa gráfica, nunca como dato legible */
 @utility numeral {
   font-family: var(--font-display);
+  font-weight: 600;
   line-height: 0.8;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   color: color-mix(in oklab, var(--color-sand-100) 6%, transparent);
   user-select: none;
 }

@@ -39,7 +39,7 @@ export function Hero() {
           <TextReveal
             as="h1"
             lines={hero.titleLines}
-            className="mt-7 font-display text-display font-normal text-sand-100"
+            className="mt-7 font-display text-display text-sand-100"
             lineClassName="[&:last-child>span]:text-sand-300"
             delay={80}
             stagger={110}

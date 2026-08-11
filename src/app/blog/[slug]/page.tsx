@@ -141,7 +141,7 @@ export default async function BlogPostPage({
             <TextReveal
               as="h1"
               lines={[post.title]}
-              className="mt-7 font-display text-display font-normal text-balance text-sand-100"
+              className="mt-7 font-display text-display text-balance text-sand-100"
               delay={60}
             />
 

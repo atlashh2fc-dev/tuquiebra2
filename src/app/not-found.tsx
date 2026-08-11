@@ -10,7 +10,7 @@ export default function NotFound() {
         <span aria-hidden="true" className="numeral block text-[9rem] leading-none sm:text-[12rem]">
           404
         </span>
-        <h1 className="mt-6 max-w-lg font-display text-title font-normal text-balance text-sand-100">
+        <h1 className="mt-6 max-w-lg font-display text-title text-balance text-sand-100">
           No encontramos la página que buscas
         </h1>
         <p className="mt-4 max-w-md text-body text-pretty text-sand-500">

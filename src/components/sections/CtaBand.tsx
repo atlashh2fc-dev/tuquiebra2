@@ -28,7 +28,7 @@ export function CtaBand({
             <span className="label text-graphite-600">{subtitle}</span>
             <TextReveal
               lines={[title]}
-              className="mt-4 max-w-2xl font-display text-title font-normal text-graphite-900"
+              className="mt-4 max-w-2xl font-display text-title text-graphite-900"
             />
           </div>
           <Rise delay={120}>
@@ -54,7 +54,7 @@ export function CtaBand({
           <span className="label text-sand-600">Siguiente paso</span>
           <TextReveal
             lines={[title]}
-            className="mt-4 max-w-2xl font-display text-title font-normal text-sand-100"
+            className="mt-4 max-w-2xl font-display text-title text-sand-100"
           />
           <Rise delay={120}>
             <p className="mt-4 max-w-md text-body text-sand-500">{subtitle}</p>

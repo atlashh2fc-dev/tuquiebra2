@@ -40,7 +40,7 @@ export function PageHeader({
         <TextReveal
           as="h1"
           lines={titleLines}
-          className="mt-6 max-w-3xl font-display text-display font-normal text-sand-100"
+          className="mt-6 max-w-3xl font-display text-display text-sand-100"
           lineClassName={titleLines.length > 1 ? "[&:last-child>span]:text-sand-300" : ""}
           delay={70}
           stagger={110}
