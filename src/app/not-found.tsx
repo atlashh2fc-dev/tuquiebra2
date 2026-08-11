@@ -1,25 +1,26 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { BaseGrid } from "@/components/motion/Spotlight";
 
 export default function NotFound() {
   return (
-    <section className="grain relative flex min-h-[70vh] items-center overflow-hidden bg-ink-950 pt-[var(--header-h)]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[26rem] w-[26rem] -translate-x-1/2 rounded-full bg-gold-500/8 blur-[130px]"
-      />
-      <div className="container-x relative text-center">
-        <p className="font-display text-7xl font-semibold text-gold-gradient sm:text-8xl">404</p>
-        <h1 className="mt-6 font-display text-2xl font-semibold text-balance text-bone-50 sm:text-3xl">
+    <section className="relative flex min-h-[68vh] items-center overflow-hidden bg-graphite-900 pt-[var(--header-h)]">
+      <BaseGrid fade="radial-gradient(70% 70% at 50% 40%, #000, transparent 70%)" />
+
+      <div className="container-x relative">
+        <span aria-hidden="true" className="numeral block text-[9rem] leading-none sm:text-[12rem]">
+          404
+        </span>
+        <h1 className="mt-6 max-w-lg font-display text-title font-normal text-balance text-sand-100">
           No encontramos la página que buscas
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-pretty text-bone-400">
+        <p className="mt-4 max-w-md text-body text-pretty text-sand-500">
           Es posible que el enlace haya cambiado. Vuelve al inicio o escríbenos y te orientamos.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3.5">
+        <div className="mt-9 flex flex-wrap gap-3">
           <ButtonLink href="/" size="lg">
             Ir al inicio
           </ButtonLink>
-          <ButtonLink href="/contacto" variant="outline" size="lg">
+          <ButtonLink href="/contacto" variant="line" size="lg">
             Contactar
           </ButtonLink>
         </div>

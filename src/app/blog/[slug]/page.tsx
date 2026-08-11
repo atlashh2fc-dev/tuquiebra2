@@ -4,9 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, posts, type Block } from "@/lib/content/blog";
 import { finalCta } from "@/lib/content/home";
-import { Reveal } from "@/components/motion/Reveal";
+import { Rise, TextReveal } from "@/components/motion/TextReveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { BaseGrid } from "@/components/motion/Spotlight";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -40,7 +41,7 @@ export async function generateMetadata({
 function Paragraph({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return (
-    <p className="text-[16px] leading-[1.9] text-bone-300">
+    <p className="text-[15.5px] leading-[1.85] text-sand-400">
       {parts.map((part, i) => {
         const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
         if (!match) return <span key={i}>{part}</span>;
@@ -48,7 +49,7 @@ function Paragraph({ text }: { text: string }) {
           <Link
             key={i}
             href={match[2]}
-            className="text-gold-300 underline decoration-gold-400/40 underline-offset-4 transition-colors duration-300 hover:text-gold-200 hover:decoration-gold-400"
+            className="text-sand-100 underline decoration-sand-600 underline-offset-4 transition-colors duration-400 hover:decoration-sand-200"
           >
             {match[1]}
           </Link>
@@ -61,38 +62,38 @@ function Paragraph({ text }: { text: string }) {
 function BlockRenderer({ block, index }: { block: Block; index: number }) {
   if (block.type === "h3") {
     return (
-      <Reveal delay={0.03}>
-        <h2 className="mt-12 font-display text-xl leading-snug font-semibold text-bone-50 sm:text-2xl">
+      <Rise>
+        <h2 className="mt-12 font-display text-[1.3rem] leading-snug text-sand-100">
           {block.text}
         </h2>
-      </Reveal>
+      </Rise>
     );
   }
 
   if (block.type === "image") {
     return (
-      <Reveal delay={0.03}>
-        <figure className="my-12 overflow-hidden rounded-2xl border border-bone-100/10">
+      <Rise>
+        <figure className="my-11 overflow-hidden rounded-[3px] border border-sand-100/10">
           <Image
             src={block.src}
             alt={block.alt}
             width={1200}
             height={900}
-            sizes="(min-width: 1024px) 48rem, 92vw"
-            className="h-auto w-full object-cover"
+            sizes="(min-width: 1024px) 44rem, 92vw"
+            className="h-auto w-full object-cover grayscale"
             priority={index === 0}
           />
         </figure>
-      </Reveal>
+      </Rise>
     );
   }
 
   return (
-    <Reveal delay={0.03}>
+    <Rise>
       <div className="mt-6">
         <Paragraph text={block.text} />
       </div>
-    </Reveal>
+    </Rise>
   );
 }
 
@@ -123,67 +124,67 @@ export default async function BlogPostPage({
       />
 
       <article>
-        <header className="grain relative overflow-hidden bg-ink-950 pb-14 pt-[calc(var(--header-h)+72px)] lg:pb-16 lg:pt-[calc(var(--header-h)+104px)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-40 top-0 h-[26rem] w-[26rem] rounded-full bg-gold-500/8 blur-[130px]"
-          />
-          <div className="container-x relative max-w-3xl">
-            <Reveal>
+        <header className="relative overflow-hidden bg-graphite-900 pt-[calc(var(--header-h)+52px)] lg:pt-[calc(var(--header-h)+76px)]">
+          <BaseGrid fade="radial-gradient(90% 70% at 20% 0%, #000, transparent 68%)" />
+
+          <div className="container-x relative max-w-3xl pb-12">
+            <Rise>
               <Link
                 href="/blog"
-                className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300 transition-colors duration-300 hover:text-gold-200"
+                className="group inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-sand-500 transition-colors duration-400 hover:text-sand-100"
               >
-                <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-1">
-                  ←
-                </span>
+                <span aria-hidden="true">←</span>
                 Volver al blog
               </Link>
-            </Reveal>
+            </Rise>
 
-            <Reveal delay={0.06}>
-              <h1 className="mt-7 font-display text-3xl leading-[1.12] font-semibold text-balance text-bone-50 sm:text-4xl lg:text-[2.85rem]">
-                {post.title}
-              </h1>
-            </Reveal>
+            <TextReveal
+              as="h1"
+              lines={[post.title]}
+              className="mt-7 font-display text-display font-normal text-balance text-sand-100"
+              delay={60}
+            />
 
-            <Reveal delay={0.12}>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-bone-500">
-                <time dateTime={post.dateISO} className="text-gold-400">
+            <Rise delay={200}>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <time dateTime={post.dateISO} className="label text-sand-400">
                   {post.date}
                 </time>
-                <span className="h-3 w-px bg-bone-100/15" aria-hidden="true" />
-                <span>Tiempo de lectura: {post.readingTime}</span>
+                <span className="h-3 w-px bg-sand-100/12" aria-hidden="true" />
+                <span className="label text-sand-600">
+                  Tiempo de lectura: {post.readingTime}
+                </span>
               </div>
-            </Reveal>
+            </Rise>
 
-            <Reveal delay={0.18}>
-              <p className="mt-8 border-l-2 border-gold-400/60 pl-5 text-lg leading-relaxed text-pretty text-bone-200">
+            <Rise delay={260}>
+              <p className="mt-8 border-l border-sand-100/20 pl-5 text-lead text-pretty text-sand-300">
                 {post.lead}
               </p>
-            </Reveal>
+            </Rise>
           </div>
+
+          <div className="h-px w-full bg-sand-100/8" />
         </header>
 
-        <div className="bg-ink-950 pb-20 lg:pb-24">
+        <div className="bg-graphite-900 pb-16 pt-4 lg:pb-20">
           <div className="container-x max-w-3xl">
             {post.body.map((block, i) => (
               <BlockRenderer key={i} block={block} index={i} />
             ))}
 
-            <Reveal delay={0.05}>
+            <Rise>
               <div className="mt-14">
                 <ButtonLink href="/contacto" size="lg">
                   Solicitar asesoría
                 </ButtonLink>
               </div>
-            </Reveal>
+            </Rise>
           </div>
         </div>
       </article>
 
       <CtaBand
-        tone="quiet"
         title={finalCta.title}
         subtitle={finalCta.subtitle}
         ctaLabel="SOLICITAR ASESORÍA"

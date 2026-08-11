@@ -1,42 +1,33 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { Magnetic } from "@/components/motion/Magnetic";
 
-type Variant = "gold" | "outline" | "ghost";
-type Size = "md" | "lg";
+type Variant = "solid" | "line" | "bare";
+type Size = "sm" | "md" | "lg";
 
+/* Geometría afilada: radio de 2 px. Nada de pastillas. */
 const base =
-  "group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform";
+  "group inline-flex items-center justify-center gap-2.5 rounded-[2px] font-medium transition-[background-color,border-color,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
 
 const variants: Record<Variant, string> = {
-  gold:
-    "btn-sheen bg-gold-400 text-ink-950 hover:bg-gold-300 hover:-translate-y-0.5 shadow-[0_10px_30px_-12px_rgba(225,187,102,0.7)] hover:shadow-[0_18px_44px_-14px_rgba(225,187,102,0.85)]",
-  outline:
-    "border border-gold-400/45 text-gold-200 hover:border-gold-400 hover:bg-gold-400/10 hover:-translate-y-0.5",
-  ghost:
-    "text-bone-100 hover:text-gold-300 border border-transparent hover:border-bone-100/15",
+  solid: "bg-sand-200 text-graphite-900 hover:bg-sand-50",
+  line: "border border-sand-100/16 text-sand-200 hover:border-sand-200/45 hover:text-sand-50 hover:bg-sand-100/4",
+  bare: "text-sand-300 hover:text-sand-50",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-6 py-3 text-[11px]",
-  lg: "px-8 py-4 text-xs",
+  sm: "px-4 py-2 text-[12px]",
+  md: "px-5 py-2.5 text-[13px]",
+  lg: "px-7 py-3.5 text-[13px]",
 };
 
+/** Flecha que sale por la derecha mientras entra su duplicado por la izquierda. */
 function Arrow() {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      aria-hidden="true"
-      className="h-3.5 w-3.5 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-    >
-      <path
-        d="M1 8h13M9 3l5 5-5 5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span aria-hidden="true" className="arrow-swap text-[1em] leading-none">
+      <span>→</span>
+      <span>→</span>
+    </span>
   );
 }
 
@@ -48,43 +39,43 @@ type ButtonLinkProps = {
   className?: string;
   withArrow?: boolean;
   external?: boolean;
+  magnetic?: boolean;
 };
 
 export function ButtonLink({
   href,
   children,
-  variant = "gold",
+  variant = "solid",
   size = "md",
   className = "",
   withArrow = true,
   external = false,
+  magnetic = true,
 }: ButtonLinkProps) {
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
-  const content = (
+  const inner = (
     <>
       <span>{children}</span>
       {withArrow ? <Arrow /> : null}
     </>
   );
 
-  if (external) {
-    return (
-      <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
-        {content}
-      </a>
-    );
-  }
-
-  return (
+  const el = external ? (
+    <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
+      {inner}
+    </a>
+  ) : (
     <Link href={href} className={cls}>
-      {content}
+      {inner}
     </Link>
   );
+
+  return magnetic ? <Magnetic>{el}</Magnetic> : el;
 }
 
 export function Button({
   children,
-  variant = "gold",
+  variant = "solid",
   size = "md",
   className = "",
   withArrow = false,
@@ -96,12 +87,43 @@ export function Button({
 }) {
   return (
     <button
-      className={`${base} ${variants[variant]} ${sizes[size]} disabled:cursor-not-allowed disabled:opacity-55 ${className}`}
+      className={`${base} ${variants[variant]} ${sizes[size]} disabled:cursor-not-allowed disabled:opacity-45 ${className}`}
       {...props}
     >
       <span>{children}</span>
       {withArrow ? <Arrow /> : null}
     </button>
+  );
+}
+
+/** Enlace de texto con filete inferior, para acciones secundarias. */
+export function TextLink({
+  href,
+  children,
+  external = false,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  external?: boolean;
+  className?: string;
+}) {
+  const cls = `group inline-flex items-center gap-2 text-[13px] text-sand-300 transition-colors duration-400 hover:text-sand-50 ${className}`;
+  const inner = (
+    <>
+      <span className="nav-link">{children}</span>
+      <Arrow />
+    </>
+  );
+
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {inner}
+    </a>
+  ) : (
+    <Link href={href} className={cls}>
+      {inner}
+    </Link>
   );
 }
 

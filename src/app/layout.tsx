@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,17 +7,21 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { contact, site } from "@/lib/site";
 
-const inter = Inter({
+/* Grotesca neutral para interfaz y cuerpo. */
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+/* Serif de alto contraste, un solo peso: obliga a construir la jerarquía
+   con escala y color en vez de con negritas. */
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
 export const metadata: Metadata = {
@@ -55,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: "#0b0d10",
   width: "device-width",
   initialScale: 1,
 };
@@ -81,7 +85,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="es-CL" className={`${interTight.variable} ${instrument.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"

@@ -1,41 +1,66 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Tu Quiebra 2.0 — sistema de diseño
-   Paleta de marca: negro profundo + dorado #E1BB66 (tomado del logo).
+   Tu Quiebra 2.0 — sistema de diseño «grafito y arena»
+
+   Principio: cero croma. Al no haber color del que abusar, todo el peso
+   visual recae en el espaciado, la tipografía y la materia (profundidad,
+   cristal, movimiento). El brillo metálico queda expresamente prohibido.
 ------------------------------------------------------------------- */
 
 @theme {
-  --color-ink-950: #08080a;
-  --color-ink-900: #0c0c0f;
-  --color-ink-850: #111116;
-  --color-ink-800: #16161c;
-  --color-ink-700: #1e1e26;
-  --color-ink-600: #2a2a34;
-  --color-ink-500: #3a3a46;
+  /* Grafito — base */
+  --color-graphite-950: #08090b;
+  --color-graphite-900: #0b0d10;
+  --color-graphite-850: #0e1013;
+  --color-graphite-800: #15181d;
+  --color-graphite-750: #1a1e24;
+  --color-graphite-700: #242931;
+  --color-graphite-600: #333941;
+  --color-graphite-500: #4a515b;
 
-  --color-gold-50: #fbf5e6;
-  --color-gold-200: #f0dcae;
-  --color-gold-300: #e9cf8f;
-  --color-gold-400: #e1bb66;
-  --color-gold-500: #d0a54a;
-  --color-gold-600: #b1873a;
-  --color-gold-700: #8a672c;
+  /* Arena — tinta y acentos */
+  --color-sand-50: #f6f4f0;
+  --color-sand-100: #edeae4;
+  --color-sand-200: #ded8cb;
+  --color-sand-300: #cfc7b8;
+  --color-sand-400: #b4aca0;
+  --color-sand-500: #9a9184;
+  --color-sand-600: #7c7568;
+  --color-sand-700: #5c574e;
 
-  --color-bone-50: #fbfaf8;
-  --color-bone-100: #f4f2ee;
-  --color-bone-200: #e6e3dc;
-  --color-bone-400: #a6a29a;
-  --color-bone-500: #83807a;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Escala tipográfica contenida: el salto H1→cuerpo es 2,8× y no 4,3× */
+  --text-display: clamp(2.25rem, 4.4vw, 3.25rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.022em;
+
+  --text-title: clamp(1.5rem, 2.5vw, 1.95rem);
+  --text-title--line-height: 1.16;
+  --text-title--letter-spacing: -0.018em;
+
+  --text-subtitle: 1.0625rem;
+  --text-subtitle--line-height: 1.4;
+
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.72;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.75;
+
+  --text-label: 0.65rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.2em;
 }
 
 :root {
-  --header-h: 76px;
+  --header-h: 68px;
+  --hairline: color-mix(in oklab, var(--color-sand-100) 8%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--color-sand-100) 14%, transparent);
   color-scheme: dark;
 }
 
@@ -50,23 +75,23 @@ html {
 }
 
 body {
-  background-color: var(--color-ink-950);
-  color: var(--color-bone-100);
+  background-color: var(--color-graphite-900);
+  color: var(--color-sand-100);
   font-family: var(--font-sans);
+  font-size: var(--text-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-gold-400);
-  color: var(--color-ink-950);
+  background: var(--color-sand-200);
+  color: var(--color-graphite-900);
 }
 
-/* Scrollbar sobrio, coherente con la paleta */
 @supports (scrollbar-color: auto) {
   html {
-    scrollbar-color: var(--color-ink-600) var(--color-ink-950);
+    scrollbar-color: var(--color-graphite-700) var(--color-graphite-900);
     scrollbar-width: thin;
   }
 }
@@ -76,171 +101,181 @@ body {
 @utility container-x {
   width: 100%;
   margin-inline: auto;
-  max-width: 80rem;
+  max-width: 82rem;
   padding-inline: 1.25rem;
   @media (min-width: 768px) {
-    padding-inline: 2rem;
+    padding-inline: 2.25rem;
   }
   @media (min-width: 1280px) {
-    padding-inline: 2.5rem;
+    padding-inline: 3rem;
   }
 }
 
-/* Texto con degradado dorado, usado en cifras y acentos */
-@utility text-gold-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-gold-200) 0%,
-    var(--color-gold-400) 45%,
-    var(--color-gold-600) 100%
-  );
-  background-clip: text;
-  color: transparent;
+/* Etiqueta de sección: 10px, versalita, muy trackeada */
+@utility label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  font-weight: 500;
 }
 
-/* Borde hairline dorado translúcido */
-@utility ring-hairline {
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-gold-400) 22%, transparent);
-}
-
-@utility surface-card {
-  background: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--color-ink-800) 92%, var(--color-gold-400) 8%) 0%,
-    var(--color-ink-900) 62%
-  );
-  border: 1px solid color-mix(in oklab, var(--color-bone-100) 8%, transparent);
-}
-
-/* Línea divisoria con fundido a los extremos */
+/* Filete que se desvanece hacia la derecha */
 @utility rule-fade {
   height: 1px;
+  background: linear-gradient(90deg, var(--hairline-strong), transparent);
+}
+
+/*
+  Superficie de cristal. La profundidad viene del canto superior iluminado
+  —igual que una lámina de vidrio real recibe la luz en el borde— y no de
+  una sombra proyectada.
+*/
+@utility glass {
   background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklab, var(--color-gold-400) 40%, transparent),
-    transparent
+    168deg,
+    color-mix(in oklab, var(--color-sand-100) 5%, transparent) 0%,
+    color-mix(in oklab, var(--color-sand-100) 1.5%, transparent) 100%
   );
+  border: 1px solid var(--hairline);
+  border-top-color: color-mix(in oklab, var(--color-sand-100) 16%, transparent);
+}
+
+@utility glass-hover {
+  transition:
+    border-color 0.6s var(--ease-out-expo),
+    background 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+  &:hover {
+    border-color: color-mix(in oklab, var(--color-sand-200) 26%, transparent);
+    border-top-color: color-mix(in oklab, var(--color-sand-100) 30%, transparent);
+    background: linear-gradient(
+      168deg,
+      color-mix(in oklab, var(--color-sand-100) 8%, transparent) 0%,
+      color-mix(in oklab, var(--color-sand-100) 2.5%, transparent) 100%
+    );
+  }
+}
+
+/* Retícula técnica de fondo, revelada por el spotlight del cursor */
+@utility grid-layer {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-sand-100) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-sand-100) 3.5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Cifra de gran tamaño usada como capa gráfica, nunca como dato legible */
+@utility numeral {
+  font-family: var(--font-display);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: color-mix(in oklab, var(--color-sand-100) 6%, transparent);
+  user-select: none;
 }
 
 /* ------------------------- Microinteracciones ------------------------ */
 
-/* Subrayado que crece desde la izquierda en los enlaces del menú */
-.nav-underline {
+/* Enlace del menú: el filete crece desde la izquierda */
+.nav-link {
   position: relative;
 }
-.nav-underline::after {
+.nav-link::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -6px;
+  bottom: -5px;
   height: 1px;
   width: 100%;
-  background: var(--color-gold-400);
+  background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.45s var(--ease-out-expo);
+  transition: transform 0.55s var(--ease-out-expo);
 }
-.nav-underline:hover::after,
-.nav-underline[data-active="true"]::after {
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
   transform: scaleX(1);
 }
 
-/* Brillo diagonal que recorre los botones sólidos al pasar el cursor */
-.btn-sheen {
-  position: relative;
+/*
+  Revelado de texto por línea: cada línea sube desde detrás de su propia
+  máscara. Es la diferencia entre un fade genérico y un movimiento con oficio.
+*/
+.line-mask {
+  display: block;
   overflow: hidden;
-  isolation: isolate;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
-.btn-sheen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 80%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.7s var(--ease-out-expo);
-}
-.btn-sheen:hover::before {
-  transform: translateX(120%);
-}
-
-/* Halo dorado que sigue al cursor dentro de una card */
-.hover-spot {
-  position: relative;
-}
-.hover-spot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+.line-mask > span {
+  display: block;
+  transform: translateY(102%);
+  transition:
+    transform 1s var(--ease-out-expo),
+    opacity 1s var(--ease-out-expo);
   opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--color-gold-400) 14%, transparent),
-    transparent 70%
-  );
 }
-.hover-spot:hover::after {
+.line-mask[data-shown="true"] > span {
+  transform: translateY(0);
   opacity: 1;
 }
 
-/* Grano sutil sobre fondos oscuros, evita el banding en los degradados */
-.grain::before {
+/* Fila del índice de servicios: el filete se dibuja de izquierda a derecha */
+.index-row {
+  position: relative;
+}
+.index-row::after {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: var(--color-sand-300);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.index-row[data-active="true"]::after {
+  transform: scaleX(1);
 }
 
-/* Marquesina de la barra de anuncios */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+/* Flecha que sale por la derecha y vuelve a entrar por la izquierda */
+.arrow-swap {
+  display: inline-block;
+  overflow: hidden;
+  width: 1em;
 }
-.animate-marquee {
-  animation: marquee 34s linear infinite;
+.arrow-swap > span {
+  display: block;
+  transition: transform 0.55s var(--ease-out-expo);
 }
-
-/* Latido del botón flotante de WhatsApp */
-@keyframes soft-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-gold-400) 45%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 14px transparent;
-  }
+.group:hover .arrow-swap > span {
+  transform: translateX(140%);
 }
-.animate-soft-pulse {
-  animation: soft-pulse 2.8s ease-out infinite;
+.arrow-swap > span:last-child {
+  margin-top: -1.35em;
+  transform: translateX(-140%);
+}
+.group:hover .arrow-swap > span:last-child {
+  transform: translateX(0);
 }
 
 /* ---------------------------- Accesibilidad -------------------------- */
 
 :focus-visible {
-  outline: 2px solid var(--color-gold-400);
+  outline: 1px solid var(--color-sand-300);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .line-mask > span {
+    transform: none;
+    opacity: 1;
   }
   *,
   *::before,

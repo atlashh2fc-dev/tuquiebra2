@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
@@ -8,27 +7,16 @@ import { enviarConsulta, type ContactState } from "@/app/actions/contacto";
 import { contacto } from "@/lib/content/contacto";
 import { Button } from "@/components/ui/Button";
 
+/* Campo con etiqueta flotante: sube y se convierte en versalita al enfocar. */
 const inputCls =
-  "peer w-full rounded-xl border border-bone-100/12 bg-ink-900/70 px-4 pb-2.5 pt-6 text-[15px] text-bone-50 outline-none transition-all duration-400 placeholder:text-transparent hover:border-bone-100/22 focus:border-gold-400/70 focus:bg-ink-850";
+  "peer w-full rounded-[2px] border border-sand-100/12 bg-sand-100/3 px-4 pb-2.5 pt-6 text-[14px] text-sand-100 outline-none transition-colors duration-400 placeholder:text-transparent hover:border-sand-100/22 focus:border-sand-200/50 focus:bg-sand-100/6";
 
 const labelCls =
-  "pointer-events-none absolute left-4 top-4 origin-left text-sm text-bone-500 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:top-2 peer-focus:text-[10.5px] peer-focus:uppercase peer-focus:tracking-[0.16em] peer-focus:text-gold-300 peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-[10.5px] peer-[&:not(:placeholder-shown)]:uppercase peer-[&:not(:placeholder-shown)]:tracking-[0.16em] peer-[&:not(:placeholder-shown)]:text-gold-300";
+  "pointer-events-none absolute left-4 top-4 origin-left text-[13px] text-sand-600 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:top-2 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-[0.18em] peer-focus:text-sand-400 peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-[10px] peer-[&:not(:placeholder-shown)]:uppercase peer-[&:not(:placeholder-shown)]:tracking-[0.18em] peer-[&:not(:placeholder-shown)]:text-sand-400";
 
 function FieldError({ message }: { message?: string }) {
-  return (
-    <AnimatePresence>
-      {message ? (
-        <motion.p
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          className="mt-1.5 text-xs text-red-300/90"
-        >
-          {message}
-        </motion.p>
-      ) : null}
-    </AnimatePresence>
-  );
+  if (!message) return null;
+  return <p className="mt-1.5 text-[12px] text-sand-400">{message}</p>;
 }
 
 function SubmitButton() {
@@ -48,36 +36,33 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="surface-card flex flex-col items-start gap-4 rounded-2xl p-9"
+      <div
+        className="glass flex flex-col items-start gap-4 rounded-[3px] p-8"
         role="status"
         aria-live="polite"
       >
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-400/40 bg-gold-400/12">
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 text-gold-300">
+        <span className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-sand-100/16">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-sand-200">
             <path
               d="M4 12.5 9.5 18 20 6.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="1.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
         </span>
-        <h3 className="font-display text-xl font-semibold text-bone-50">
+        <h3 className="font-display text-subtitle text-sand-100">
           {contacto.form.successTitle}
         </h3>
-        <p className="text-sm leading-relaxed text-bone-400">{contacto.form.successBody}</p>
-      </motion.div>
+        <p className="text-body text-sand-500">{contacto.form.successBody}</p>
+      </div>
     );
   }
 
   return (
-    <form action={formAction} className="surface-card rounded-2xl p-6 sm:p-9" noValidate>
+    <form action={formAction} className="glass rounded-[3px] p-6 sm:p-8" noValidate>
       <input type="hidden" name="pagina" value={pathname} />
 
       {/* Campo trampa, oculto para personas y visible para bots. */}
@@ -86,7 +71,7 @@ export function ContactForm() {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="relative">
           <input
             id="nombre"
@@ -149,11 +134,8 @@ export function ContactForm() {
           </label>
         </div>
 
-        <div className="relative sm:col-span-2">
-          <label
-            htmlFor="servicio"
-            className="mb-2 block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-gold-300"
-          >
+        <div className="sm:col-span-2">
+          <label htmlFor="servicio" className="label mb-2.5 block text-sand-500">
             {contacto.form.fields.servicio}
           </label>
           <select
@@ -161,13 +143,13 @@ export function ContactForm() {
             name="servicio"
             required
             defaultValue=""
-            className="w-full appearance-none rounded-xl border border-bone-100/12 bg-ink-900/70 px-4 py-3.5 text-[15px] text-bone-50 outline-none transition-all duration-400 hover:border-bone-100/22 focus:border-gold-400/70 focus:bg-ink-850"
+            className="w-full appearance-none rounded-[2px] border border-sand-100/12 bg-sand-100/3 px-4 py-3.5 text-[14px] text-sand-100 outline-none transition-colors duration-400 hover:border-sand-100/22 focus:border-sand-200/50"
           >
             <option value="" disabled>
               Selecciona una opción
             </option>
             {contacto.form.servicios.map((s) => (
-              <option key={s} value={s} className="bg-ink-900">
+              <option key={s} value={s} className="bg-graphite-850">
                 {s}
               </option>
             ))}
@@ -191,19 +173,14 @@ export function ContactForm() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {state.status === "error" && state.message ? (
-          <motion.p
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            role="alert"
-            className="mt-5 rounded-xl border border-red-400/25 bg-red-500/8 px-4 py-3 text-sm text-red-200"
-          >
-            {state.message}
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
+      {state.status === "error" && state.message ? (
+        <p
+          role="alert"
+          className="mt-5 rounded-[2px] border border-sand-100/14 bg-sand-100/4 px-4 py-3 text-[13px] text-sand-300"
+        >
+          {state.message}
+        </p>
+      ) : null}
 
       <div className="mt-7">
         <SubmitButton />

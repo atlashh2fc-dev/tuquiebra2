@@ -2,12 +2,12 @@
 
 import { motion, useScroll, useSpring } from "framer-motion";
 
-/** Barra dorada de progreso de lectura, fijada bajo el header. */
+/** Filete de progreso de lectura, en arena sobre el borde superior. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
+    stiffness: 150,
+    damping: 28,
     restDelta: 0.001,
   });
 
@@ -15,7 +15,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-60 h-[2px] origin-left bg-gradient-to-r from-gold-600 via-gold-400 to-gold-200"
+      className="fixed inset-x-0 top-0 z-60 h-px origin-left bg-sand-300"
     />
   );
 }

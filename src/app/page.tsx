@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { ServiceIndex } from "@/components/sections/ServiceIndex";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { BenefitTabs } from "@/components/sections/BenefitTabs";
 import { Estudio } from "@/components/sections/Estudio";
@@ -30,7 +30,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Hero />
-      <ServicesGrid />
+      <ServiceIndex />
       <CtaBand
         title={midCta.title}
         subtitle={midCta.subtitle}

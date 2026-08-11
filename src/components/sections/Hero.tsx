@@ -1,149 +1,119 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { contact } from "@/lib/site";
 import { hero } from "@/lib/content/home";
 import { ButtonLink, WhatsAppIcon } from "@/components/ui/Button";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { Rise, TextReveal } from "@/components/motion/TextReveal";
+import { BaseGrid, SpotlightGrid } from "@/components/motion/Spotlight";
 
-function Check() {
-  return (
-    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold-400/40 bg-gold-400/10">
-      <svg viewBox="0 0 12 12" aria-hidden="true" className="h-2.5 w-2.5 text-gold-300">
-        <path
-          d="M1.5 6.2 4.4 9 10.5 3"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 26 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } },
-};
+/* Columna lateral de datos: densidad informativa en vez de claims vacíos. */
+const facts = [
+  { value: "20.720", label: "Ley de reorganización y liquidación de empresas" },
+  { value: "04", label: "Sedes: Santiago, Antofagasta, Rancagua y Viña del Mar" },
+];
 
 export function Hero() {
-  const reduced = useReducedMotion();
-
   return (
-    <section className="grain relative isolate overflow-hidden bg-ink-950 pb-20 pt-[calc(var(--header-h)+72px)] lg:pb-28 lg:pt-[calc(var(--header-h)+112px)]">
-      {/* Retícula tenue de fondo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.28] [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_72%)]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-        }}
-      />
+    <section className="relative isolate overflow-hidden bg-graphite-900 pt-[calc(var(--header-h)+56px)] lg:pt-[calc(var(--header-h)+84px)]">
+      <BaseGrid />
+      <SpotlightGrid radius={420} intensity={3.2} />
 
-      {/* Halos dorados en movimiento lento */}
-      <motion.div
+      {/* Cifra de fondo: escala gráfica sin necesidad de agrandar el titular */}
+      <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-24 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-[130px]"
-        animate={reduced ? undefined : { scale: [1, 1.12, 1], opacity: [0.55, 0.85, 0.55] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-52 -left-32 h-[30rem] w-[30rem] rounded-full bg-gold-700/14 blur-[140px]"
-        animate={reduced ? undefined : { scale: [1.1, 1, 1.1], opacity: [0.5, 0.75, 0.5] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
+        className="numeral pointer-events-none absolute -right-6 -top-4 hidden text-[19rem] lg:block"
+      >
+        20
+      </span>
 
-      <div className="container-x relative">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
-          className="max-w-4xl"
-        >
-          <motion.div variants={item} className="mb-8">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-gold-400/25 bg-gold-400/[0.06] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-300">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-70" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold-400" />
-              </span>
-              Abogados especialistas en quiebras
+      <div className="container-x relative grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20 lg:pb-20">
+        <div className="max-w-3xl">
+          <Rise>
+            <span className="label inline-flex items-center gap-2.5 rounded-[2px] border border-sand-100/10 bg-sand-100/4 px-3 py-2 text-sand-400">
+              <span className="h-1 w-1 rounded-full bg-sand-300" aria-hidden="true" />
+              Ley 20.720 · Insolvencia y reemprendimiento
             </span>
-          </motion.div>
+          </Rise>
 
-          <h1 className="font-display text-4xl leading-[1.06] font-semibold text-balance text-bone-50 sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
-            {hero.titleLines.map((line, i) => (
-              <motion.span key={line} variants={item} className="block">
-                {i === hero.titleLines.length - 1 ? (
-                  <span className="text-gold-gradient">{line}</span>
-                ) : (
-                  line
-                )}
-              </motion.span>
+          <TextReveal
+            as="h1"
+            lines={hero.titleLines}
+            className="mt-7 font-display text-display font-normal text-sand-100"
+            lineClassName="[&:last-child>span]:text-sand-300"
+            delay={80}
+            stagger={110}
+          />
+
+          <div className="rule-fade mt-7 w-28" />
+
+          <Rise delay={340}>
+            <p className="mt-6 max-w-xl text-lead text-pretty text-sand-500">
+              {hero.subtitle}
+            </p>
+          </Rise>
+
+          <Rise delay={420}>
+            <ul className="mt-8 flex max-w-xl flex-wrap gap-x-7 gap-y-2.5">
+              {hero.bullets.map((b) => (
+                <li key={b} className="flex items-center gap-2.5 text-[13px] text-sand-300">
+                  <span className="h-px w-3 bg-sand-600" aria-hidden="true" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </Rise>
+
+          <Rise delay={500}>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <ButtonLink href="/contacto" size="lg">
+                {hero.primaryCta.label}
+              </ButtonLink>
+              <Magnetic>
+                <a
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2.5 rounded-[2px] border border-sand-100/16 px-7 py-3.5 text-[13px] font-medium text-sand-200 transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-sand-200/45 hover:bg-sand-100/4 hover:text-sand-50"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  {hero.whatsappCta.label}
+                </a>
+              </Magnetic>
+            </div>
+          </Rise>
+        </div>
+
+        {/* Columna de datos */}
+        <Rise delay={560} className="lg:border-l lg:border-sand-100/8 lg:pl-8">
+          <div className="flex flex-col gap-7">
+            {facts.map((f) => (
+              <div key={f.value}>
+                <div className="font-display text-[1.75rem] leading-none text-sand-200">
+                  {f.value}
+                </div>
+                <p className="mt-2 max-w-[15rem] text-[12px] leading-relaxed text-sand-600">
+                  {f.label}
+                </p>
+              </div>
             ))}
-          </h1>
 
-          <motion.p
-            variants={item}
-            className="mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-bone-400"
-          >
-            {hero.subtitle}
-          </motion.p>
+            <div className="h-px w-full bg-sand-100/8" />
 
-          <motion.ul
-            variants={item}
-            className="mt-9 grid max-w-2xl gap-x-8 gap-y-3.5 sm:grid-cols-2"
-          >
-            {hero.bullets.map((b) => (
-              <li key={b} className="flex items-center gap-3 text-[15px] text-bone-200">
-                <Check />
-                {b}
-              </li>
-            ))}
-          </motion.ul>
-
-          <motion.div variants={item} className="mt-11 flex flex-wrap items-center gap-3.5">
-            <ButtonLink href="/contacto" size="lg">
-              {hero.primaryCta.label}
-            </ButtonLink>
-            <a
-              href={contact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-gold-400/45 px-8 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-gold-200 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-400/10"
-            >
-              <WhatsAppIcon className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
-              {hero.whatsappCta.label}
-            </a>
-          </motion.div>
-        </motion.div>
+            <div>
+              <p className="label text-sand-600">Contacto directo</p>
+              <a
+                href={contact.movilHref}
+                className="nav-link mt-2.5 inline-block text-[14px] text-sand-200 transition-colors duration-400 hover:text-sand-50"
+              >
+                {contact.movil}
+              </a>
+            </div>
+          </div>
+        </Rise>
       </div>
 
-      {/* Indicador de scroll */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="container-x relative mt-16 hidden lg:block"
-      >
-        <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-bone-500">
-          <motion.span
-            animate={reduced ? undefined : { y: [0, 7, 0] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-block h-8 w-px bg-gradient-to-b from-gold-400/70 to-transparent"
-          />
-          Desliza
-        </div>
-      </motion.div>
+      <div className="h-px w-full bg-sand-100/8" />
     </section>
   );
 }
