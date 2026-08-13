@@ -20,7 +20,7 @@ export function ProblemIndex() {
         </div>
         <div className="mt-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <p className="max-w-2xl font-display text-[1.2rem]">No necesitas saber qué procedimiento corresponde. Nosotros lo determinamos contigo.</p>
-          <ButtonLink href="/contacto" size="lg" className="bg-graphite-900 text-sand-100 hover:bg-graphite-800">Evaluar mi situación</ButtonLink>
+          <ButtonLink href="/contacto" size="lg" variant="dark">Evaluar mi situación</ButtonLink>
         </div>
       </div>
     </section>
@@ -78,7 +78,7 @@ export function StrategySection() {
           <p className="label text-graphite-500">Diagnóstico antes que procedimiento</p>
           <h2 className="mt-5 max-w-md font-display text-title">NO TODAS LAS DEUDAS SE RESUELVEN DE LA MISMA FORMA</h2>
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-graphite-600">Tú nos cuentas el problema. Nosotros determinamos la estrategia legal.</p>
-          <ButtonLink href="/contacto" size="lg" className="mt-8 bg-graphite-900 text-sand-100">Quiero una evaluación</ButtonLink>
+          <ButtonLink href="/contacto" size="lg" variant="dark" className="mt-8">Quiero una evaluación</ButtonLink>
         </div>
         <div className="border-t border-graphite-900/15">
           {distinctions.map(([title, text]) => <div key={title} className="grid gap-2 border-b border-graphite-900/15 py-5 sm:grid-cols-[.7fr_1fr]"><h3 className="font-display text-[15px]">{title}</h3><p className="text-[13.5px] leading-relaxed text-graphite-600">{text}</p></div>)}

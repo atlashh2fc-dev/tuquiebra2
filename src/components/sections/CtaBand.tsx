@@ -35,8 +35,8 @@ export function CtaBand({
             <ButtonLink
               href={ctaHref}
               size="lg"
-              variant="bare"
-              className="border border-graphite-900/25 bg-graphite-900 text-sand-100 hover:bg-graphite-800 hover:text-sand-50"
+              variant="dark"
+              className="border border-graphite-900/25"
             >
               {ctaLabel}
             </ButtonLink>

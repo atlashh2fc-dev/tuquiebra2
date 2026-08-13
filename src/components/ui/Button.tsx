@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 
-type Variant = "solid" | "line" | "bare";
+type Variant = "solid" | "dark" | "line" | "bare";
 type Size = "sm" | "md" | "lg";
 
 /* Geometría afilada: radio de 2 px. Nada de pastillas. */
@@ -11,6 +11,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   solid: "bg-sand-200 text-graphite-900 hover:bg-sand-50",
+  dark: "bg-graphite-900 text-sand-50 hover:bg-graphite-800",
   line: "border border-sand-100/16 text-sand-200 hover:border-sand-200/45 hover:text-sand-50 hover:bg-sand-100/4",
   bare: "text-sand-300 hover:text-sand-50",
 };
