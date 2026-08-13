@@ -20,7 +20,7 @@ export function Footer() {
                 alt="tu quiebra"
                 width={190}
                 height={35}
-                className="h-7 w-auto text-sand-300 opacity-80"
+                className="h-7 w-auto invert opacity-80"
               />
               <p className="max-w-sm text-[13px] leading-relaxed text-sand-600">
                 {site.description}

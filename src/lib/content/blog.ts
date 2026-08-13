@@ -26,7 +26,7 @@ export type Post = {
 };
 
 export const blogIndex = {
-  title: "Blog TuQuiebra",
+  title: "Blog",
   subtitle: "Encuentra soluciones para tus problemas financieros",
   cta: "LEER ARTÍCULO",
 } as const;

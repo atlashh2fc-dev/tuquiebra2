@@ -25,7 +25,7 @@ export function Parallax({
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={`relative ${className}`}>
       <motion.div style={reduced ? undefined : { y }}>{children}</motion.div>
     </div>
   );

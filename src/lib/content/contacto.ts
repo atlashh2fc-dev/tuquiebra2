@@ -10,7 +10,7 @@ export const contacto = {
     "Con algunos antecedentes podemos entender mejor tu situación antes de contactarte.",
   kicker:
     "Personas y empresas · Atención confidencial",
-  metaTitle: "Contacto | Tu Quiebra",
+  metaTitle: "Contacto",
   metaDescription:
     "Solicita una evaluación legal de tus deudas, demandas, embargos o problemas de insolvencia.",
   form: {

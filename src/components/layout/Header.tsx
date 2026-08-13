@@ -60,7 +60,7 @@ export function Header() {
                 width={158}
                 height={29}
                 priority
-                className="h-[22px] w-auto opacity-90 transition-opacity duration-500 hover:opacity-100"
+                className="h-[22px] w-auto invert opacity-90 transition-opacity duration-500 hover:opacity-100"
               />
             </Link>
 
@@ -165,14 +165,14 @@ export function Header() {
       </header>
 
       <div
-        className="fixed inset-0 z-40 bg-graphite-900 lg:hidden"
+        className="fixed inset-0 z-40 overflow-y-auto bg-graphite-900 lg:hidden"
         style={{
           opacity: open ? 1 : 0,
           visibility: open ? "visible" : "hidden",
           transition: "opacity .45s cubic-bezier(.16,1,.3,1), visibility .45s",
         }}
       >
-        <div className="container-x flex h-full flex-col justify-between pb-10 pt-[calc(var(--header-h)+24px)]">
+        <div className="container-x flex min-h-full flex-col justify-between gap-10 pb-10 pt-[calc(var(--header-h)+24px)]">
           <nav aria-label="Menú móvil" className="flex flex-col">
             {nav.flatMap((item, index) => {
               const rows = [

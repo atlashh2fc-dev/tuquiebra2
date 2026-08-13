@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { landing: slug } = await params;
   const page = findLanding(slug);
   if (!page) return {};
-  return { title: `${page.title} | Tu Quiebra`, description: page.subtitle, alternates: { canonical: `/${slug}` } };
+  return { title: page.title, description: page.subtitle, alternates: { canonical: `/${slug}` } };
 }
 
 export default async function LandingPage({ params }: Props) {

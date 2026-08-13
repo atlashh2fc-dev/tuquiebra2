@@ -1,7 +1,5 @@
-/**
- * Contenido de las cuatro páginas de servicio.
- * TEXTO LITERAL del sitio vigente https://tuquiebra.cl/ — no debe alterarse.
- */
+/** Contenido de las páginas históricas de servicio, revisado para comunicar
+ * alternativas y efectos posibles sin prometer resultados particulares. */
 
 export type Highlight = { title: string; description: string };
 
@@ -57,18 +55,18 @@ export const services: Service[] = [
       quienInicia: "El deudor",
       aplicaA: "Empresas y personas con dificultades financieras",
       objetivo: "Resolver insolvencia o sobreendeudamiento",
-      resultado: "Liquidación de bienes y eliminación de deudas",
+      resultado: "Liquidación de bienes y tratamiento concursal de obligaciones",
     },
     heroTitleLines: [
       "Te asesoramos en el proceso de",
       "Liquidación Voluntaria de tu Empresa",
     ],
     heroSubtitleLines: [
-      "Nuestro equipo de abogados especialistas en Reorganizaciones",
-      "de Empresas está listo para brindarte asesoría legal experta.",
+      "Revisamos los antecedentes de la empresa antes de determinar",
+      "si este procedimiento resulta jurídicamente procedente.",
     ],
     heroKicker:
-      "Contáctanos ahora y da el primer paso hacia tu recuperación financiera",
+      "Antes de iniciar, evaluemos obligaciones, patrimonio y riesgos",
     leyTitle: "Ley de Insolvencia: 20.720",
     leyParagraphs: [
       "La Ley 20.720 establece el marco legal para, entre otros aspectos, la Liquidación Voluntaria: Un proceso que permite a la Empresa Deudora solicitar ante el juzgado de letras competente la liquidación de sus bienes (en otras palabras, declarar la quiebra de la empresa).",
@@ -77,14 +75,14 @@ export const services: Service[] = [
     leyIntro: "Esta ley trae dos potenciales beneficios para las Empresas:",
     leyHighlights: [
       {
-        title: "Eliminación de obligaciones financieras",
+        title: "Tratamiento concursal de las obligaciones",
         description:
-          "Reducción o eliminación de deudas pendientes para aliviar la carga económica y restablecer la estabilidad financiera.",
+          "La resolución de término puede producir los efectos que la ley establece respecto de los saldos insolutos, según el procedimiento y las circunstancias del caso.",
       },
       {
         title: "Generación de nuevos acuerdos de pago",
         description:
-          "Negociación de nuevos términos financieros para facilitar la gestión de la deuda y promover la recuperación financiera.",
+          "En los casos en que corresponda, se evalúan alternativas de acuerdo o reestructuración antes de optar por la liquidación.",
       },
     ],
     leyCta: "CONTACTAR",
@@ -93,27 +91,27 @@ export const services: Service[] = [
       "Una Ruta Estratégica para aliviar cargas financieras y reiniciar el camino hacia la estabilidad empresarial.",
     benefits: [
       {
-        title: "Eliminación de deudas",
+        title: "Resolución ordenada de la insolvencia",
         description:
-          "Libera a tu empresa de cargas financieras, allanando el camino hacia una gestión más ágil y libre de pasivos.",
+          "El procedimiento permite realizar los bienes del deudor y tratar sus obligaciones conforme a las reglas concursales aplicables.",
       },
       {
-        title: "Volver a ser sujeto de crédito",
+        title: "Claridad sobre los efectos futuros",
         description:
-          "Al declarar la quiebra de tu empresa, puedes reconstruir su historial crediticio, recuperando la confianza de los acreedores y facilitando futuras transacciones financieras.",
+          "Explicamos las consecuencias jurídicas, comerciales y patrimoniales del procedimiento antes de presentar la solicitud.",
       },
       {
-        title: "Rehabilitación Financiera",
+        title: "Cierre jurídico de una etapa",
         description:
-          "La liquidación voluntaria ofrece una oportunidad para reorganizar y fortalecer la salud financiera de tu empresa, allanando el terreno para un crecimiento sostenible.",
+          "Cuando la empresa dejó de ser viable, la liquidación puede permitir abordar su insolvencia mediante un procedimiento judicial regulado.",
       },
       {
-        title: "Eliminación de la empresa de informes comerciales",
+        title: "Regularización de antecedentes",
         description:
-          "Al liquidar voluntariamente, tu empresa puede ser retirada de informes comerciales como Dicom, ofreciendo una imagen financiera renovada.",
+          "Revisamos los efectos del procedimiento sobre antecedentes comerciales y las gestiones que puedan corresponder, sin prometer una eliminación automática.",
       },
     ],
-    metaTitle: "Liquidación Voluntaria de Empresas | Tu Quiebra",
+    metaTitle: "Liquidación Voluntaria de Empresas",
     metaDescription:
       "Te asesoramos en el proceso de Liquidación Voluntaria de tu Empresa bajo la Ley 20.720. Abogados especialistas en quiebras.",
   },
@@ -123,7 +121,7 @@ export const services: Service[] = [
     navLabel: "Liquidación Forzosa",
     cardTitle: "LIQUIDACIÓN FORZOSA",
     cardDescription:
-      "La Liquidación Forzosa es un procedimiento dirigido por acreedores bajo supervisión de la Superintendencia debido a la insolvencia grave del deudor. Proporcionamos soluciones para restaurar la estabilidad financiera en estas circunstancias.",
+      "La Liquidación Forzosa es un procedimiento judicial promovido por uno o más acreedores contra una Empresa Deudora. Revisamos la demanda, sus fundamentos y las alternativas disponibles.",
     cardImage: "/images/servicios/liquidacion-forzosa.jpg",
     plate: "/images/plates/servicio-02.png",
     matriz: {
@@ -138,7 +136,7 @@ export const services: Service[] = [
       "y defensa de Empresas está listo para brindarte asesoría legal experta.",
     ],
     heroKicker:
-      "Contáctanos ahora y da el primer paso hacia tu recuperación financiera",
+      "Los plazos importan: revisemos la demanda y sus antecedentes",
     leyTitle: "Ley de Insolvencia: 20.720",
     leyParagraphs: [
       "La Ley 20.720 sienta las bases, en la sección respectiva, para la aplicación de la **Liquidación Forzosa** a una Empresa Deudora cuando se evidencia el cese de pagos o la insuficiencia de bienes para saldar deudas. Este proceso establece requisitos específicos para la demanda, que incluyen documentos justificativos y la designación de un Veedor en caso de oposición a la liquidación.",
@@ -164,12 +162,12 @@ export const services: Service[] = [
       {
         title: "Oportunidad de oposición legal",
         description:
-          "La empresa puede oponerse legalmente a la demanda de liquidación forzosa, presentando argumentos y pruebas que refuten los motivos presentados por el acreedor.",
+          "La empresa puede ejercer oposición cuando existan fundamentos y antecedentes que permitan sostenerla conforme a la ley.",
       },
       {
         title: "Posibilidad de reorganización",
         description:
-          "La ley brinda la opción de un proceso de reorganización empresarial como alternativa a la liquidación, permitiendo a la empresa explorar vías para reestructurarse y evitar la liquidación.",
+          "Según la viabilidad y los antecedentes, puede evaluarse una reorganización como alternativa a la liquidación.",
       },
       {
         title: "Designación de un Veedor",
@@ -182,7 +180,7 @@ export const services: Service[] = [
           "La ley exige la presentación de documentación y evidencia clara que respalde la demanda, ofreciendo a la empresa la oportunidad de defenderse con base en documentos sólidos.",
       },
     ],
-    metaTitle: "Liquidación Forzosa de Empresas | Tu Quiebra",
+    metaTitle: "Liquidación Forzosa de Empresas",
     metaDescription:
       "Te respaldamos ante un proceso de Liquidación Forzosa. Defensa y asesoría legal experta bajo la Ley 20.720.",
   },
@@ -192,7 +190,7 @@ export const services: Service[] = [
     navLabel: "Reorganización de Empresas",
     cardTitle: "REORGANIZACIÓN",
     cardDescription:
-      "La reorganización es una alternativa valiosa para empresas endeudadas con activos y recursos rescatables, evitando la liquidación forzosa o la quiebra. Nuestro estudio te puede ayudar rápidamente en la recuperación financiera de tu empresa.",
+      "La reorganización permite evaluar una reestructuración de activos y pasivos cuando la Empresa Deudora conserva viabilidad. Su conveniencia depende de un análisis financiero y jurídico previo.",
     cardImage: "/images/servicios/reorganizacion.jpg",
     plate: "/images/plates/servicio-03.png",
     matriz: {
@@ -209,7 +207,7 @@ export const services: Service[] = [
       "de Empresas está listo para brindarte asesoría legal experta.",
     ],
     heroKicker:
-      "Contáctanos ahora y da el primer paso hacia tu recuperación financiera",
+      "Evaluemos la viabilidad antes de elegir un procedimiento",
     leyTitle: "Ley de Insolvencia: 20.720",
     leyParagraphs: [
       "La Ley 20.720 establece un marco legal para la reorganización empresarial, permitiendo a empresas en crisis financiera solicitar un Procedimiento Concursal de Reorganización.",
@@ -220,7 +218,7 @@ export const services: Service[] = [
       {
         title: "Continuidad operativa",
         description:
-          "Permite a la empresa reestructurarse financieramente al suspender juicios y ejecuciones, facilitando la recuperación y sostenibilidad operativa.",
+          "Durante la Protección Financiera Concursal se producen los efectos y suspensiones establecidos por la ley, dentro de sus límites y plazos.",
       },
       {
         title: "Protección Financiera Concursal",
@@ -246,15 +244,15 @@ export const services: Service[] = [
       {
         title: "Preservación de Empleos",
         description:
-          "Al posibilitar la reorganización y continuidad de la empresa, se contribuye a preservar empleos y mantener la estabilidad laboral en la medida en que la empresa recupera su salud financiera.",
+          "La continuidad puede contribuir a preservar empleos, aunque depende de la viabilidad de la empresa y del acuerdo alcanzado con sus acreedores.",
       },
       {
         title: "Evitar la Liquidación",
         description:
-          "En lugar de optar por la liquidación, la empresa tiene la oportunidad de evitar este escenario, preservando su existencia.",
+          "Una reorganización aprobada y cumplida puede permitir la continuidad de la empresa; el resultado depende del acuerdo y de su ejecución.",
       },
     ],
-    metaTitle: "Reorganización de Empresas | Tu Quiebra",
+    metaTitle: "Reorganización de Empresas",
     metaDescription:
       "Te guiamos y acompañamos en la Reorganización de tu Empresa. Procedimiento Concursal de Reorganización, Ley 20.720.",
   },
@@ -264,39 +262,39 @@ export const services: Service[] = [
     navLabel: "Tercerías de Bienes",
     cardTitle: "TERCERÍA DE BIENES",
     cardDescription:
-      "La tercería es un procedimiento que protege los derechos e intereses de una persona o empresa sobre los bienes de un deudor en procesos de reorganización o liquidación. Entregamos asesoría sólida y efectiva para garantizar esta protección.",
+      "La tercería permite a un tercero hacer valer derechos sobre bienes afectados en un juicio ejecutivo. Analizamos la titularidad, la posesión, la prueba y el estado del procedimiento.",
     cardImage: "/images/servicios/terceria-bienes.jpg",
     plate: "/images/plates/servicio-04.png",
     matriz: {
       quienInicia: "El tercerista",
-      aplicaA: "Personas jurídicas y naturales de Primera Categoría",
+      aplicaA: "Terceros cuyos bienes fueron afectados por una deuda ajena",
       objetivo: "Proteger bienes embargados por deudas ajenas",
-      resultado: "Suspensión del remate y devolución de los bienes",
+      resultado: "Decisión judicial sobre los derechos alegados por el tercero",
     },
     heroTitleLines: [
-      "Te defendemos y protegemos",
-      "tus bienes en caso de embargo",
+      "Defensa de terceros",
+      "frente al embargo de sus bienes",
     ],
     heroSubtitleLines: [
       "Nuestro equipo de abogados especialistas en Tercerías de Bienes está listo para brindarte asesoría legal experta.",
     ],
     heroKicker:
-      "Contáctanos ahora y da el primer paso hacia tu recuperación financiera",
+      "La prueba y la oportunidad procesal son determinantes",
     leyTitle: "Ley de Insolvencia: 20.720",
     leyParagraphs: [
-      "La Ley 20.720 establece un marco legal para la defensa de los bienes de terceros, permitiendo a quienes poseen bienes embargados por deudas ajenas solicitar una Tercería de Bienes. Este proceso, aplicable a personas jurídicas y naturales de Primera Categoría, impide la venta de los bienes y restituye su posesión, ofreciendo una vía legal para evitar el perjuicio patrimonial.",
+      "Las tercerías están reguladas principalmente por las normas del juicio ejecutivo. Permiten que una persona ajena a la deuda alegue dominio, posesión, pago u otros derechos reconocidos por la ley sobre bienes o créditos afectados.",
     ],
     leyIntro: "Esta ley trae dos potenciales beneficios para los Terceristas:",
     leyHighlights: [
       {
         title: "Recuperación de la posesión",
         description:
-          "Permite al tercerista reclamar la propiedad de los bienes embargados, demostrando con pruebas que no le pertenecen al deudor, y obtener su devolución.",
+          "Permite al tercerista alegar y probar los derechos que afirma sobre los bienes embargados. El tribunal determina si corresponde acoger la pretensión.",
       },
       {
         title: "Suspensión del remate",
         description:
-          "Facilita la suspensión del remate de los bienes, evitando que se consuma la venta y se pierda el derecho a reclamar.",
+          "Según el tipo de tercería, el estado del juicio y las cauciones aplicables, puede solicitarse la suspensión del procedimiento o del remate.",
       },
     ],
     leyCta: "CONTACTAR",
@@ -305,7 +303,7 @@ export const services: Service[] = [
       {
         title: "Protección de los derechos",
         description:
-          "La normativa protege los derechos del tercerista sobre los bienes embargados, impidiendo que se vea afectado por una deuda que no le corresponde.",
+          "La normativa ofrece una vía para que el tercero haga valer sus derechos; su acogimiento depende de los antecedentes y la prueba.",
       },
       {
         title: "Intervención en el juicio",
@@ -315,17 +313,17 @@ export const services: Service[] = [
       {
         title: "Preservación del patrimonio",
         description:
-          "Al posibilitar la recuperación de los bienes, se contribuye a preservar el patrimonio del tercerista y mantener su estabilidad económica.",
+          "Si la acción es acogida, pueden levantarse los efectos del embargo respecto de los bienes reclamados, según lo resuelto por el tribunal.",
       },
       {
         title: "Evitar la pérdida",
         description:
-          "En lugar de resignarse a la pérdida, el tercerista tiene la oportunidad de evitar este escenario, defendiendo su propiedad.",
+          "Una presentación oportuna permite discutir la afectación antes del remate, sin garantizar de antemano el resultado judicial.",
       },
     ],
-    metaTitle: "Tercería de Bienes | Tu Quiebra",
+    metaTitle: "Tercería de Bienes",
     metaDescription:
-      "Te defendemos y protegemos tus bienes en caso de embargo. Asesoría experta en Tercerías de Bienes.",
+      "Asesoría y representación en tercerías frente al embargo de bienes que pertenecen o están en posesión de un tercero.",
   },
 ];
 
