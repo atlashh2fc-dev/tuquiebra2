@@ -72,16 +72,32 @@ export function Header() {
                     className="relative"
                     onMouseEnter={() => setServicesOpen(item.label)}
                     onMouseLeave={() => setServicesOpen(null)}
+                    onFocusCapture={() => setServicesOpen(item.label)}
+                    onBlurCapture={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) {
+                        setServicesOpen(null);
+                      }
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        event.currentTarget.querySelector<HTMLElement>("a")?.focus();
+                        setServicesOpen(null);
+                      }
+                    }}
                   >
                     <Link
                       href={item.href}
                       data-active={isActive(item.href)}
-                      className="nav-link text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100 data-[active=true]:text-sand-100"
+                      aria-haspopup="true"
+                      aria-expanded={servicesOpen === item.label}
+                      aria-controls={`submenu-${item.label.toLowerCase()}`}
+                      className="nav-link flex min-h-11 items-center text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100 data-[active=true]:text-sand-100"
                     >
                       {item.label}
                     </Link>
 
                     <div
+                      id={`submenu-${item.label.toLowerCase()}`}
                       className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-4"
                       style={{
                         opacity: servicesOpen === item.label ? 1 : 0,
@@ -95,7 +111,7 @@ export function Header() {
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="group flex items-center justify-between border-b border-sand-100/6 px-4 py-3 text-[12.5px] text-sand-400 transition-colors duration-400 last:border-b-0 hover:bg-sand-100/4 hover:text-sand-100"
+                            className="group flex min-h-11 items-center justify-between border-b border-sand-100/6 px-4 py-3 text-[12.5px] text-sand-400 transition-colors duration-400 last:border-b-0 hover:bg-sand-100/4 hover:text-sand-100"
                           >
                             {child.label}
                             <span
@@ -114,7 +130,7 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     data-active={isActive(item.href)}
-                    className="nav-link text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100 data-[active=true]:text-sand-100"
+                    className="nav-link flex min-h-11 items-center text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100 data-[active=true]:text-sand-100"
                   >
                     {item.label}
                   </Link>
@@ -125,7 +141,7 @@ export function Header() {
             <div className="hidden items-center gap-5 lg:flex">
               <a
                 href={contact.movilHref}
-                className="nav-link text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100"
+                className="nav-link flex min-h-11 items-center text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100"
               >
                 {contact.movil}
               </a>
@@ -139,7 +155,7 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={open}
-              className="relative z-10 -mr-1.5 flex h-10 w-10 items-center justify-center text-sand-200 lg:hidden"
+              className="relative z-10 -mr-1.5 flex h-11 w-11 items-center justify-center text-sand-200 lg:hidden"
             >
               <span className="sr-only">Menú</span>
               <span className="flex h-3 w-5 flex-col justify-between">
@@ -197,7 +213,7 @@ export function Header() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="border-b border-sand-100/5 py-3 pl-4 text-[13px] text-sand-500"
+                        className="flex min-h-11 items-center border-b border-sand-100/5 pl-4 text-[13px] text-sand-400"
                         style={{
                           opacity: open ? 1 : 0,
                           transform: open ? "translateY(0)" : "translateY(10px)",

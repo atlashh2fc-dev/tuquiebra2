@@ -22,7 +22,7 @@ export function Footer() {
                 height={35}
                 className="h-7 w-auto invert opacity-80"
               />
-              <p className="max-w-sm text-[13px] leading-relaxed text-sand-600">
+              <p className="max-w-sm text-[13px] leading-relaxed text-sand-500">
                 {site.description}
               </p>
               <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
@@ -42,7 +42,7 @@ export function Footer() {
           <Rise delay={80}>
             <div className="flex flex-col gap-7">
               <div>
-                <h3 className="label text-sand-600">Móvil</h3>
+                <h3 className="label text-sand-500">Móvil</h3>
                 <a
                   href={contact.movilHref}
                   className="nav-link mt-2.5 inline-block font-display text-[1.15rem] text-sand-100 transition-colors duration-400 hover:text-sand-50"
@@ -52,7 +52,7 @@ export function Footer() {
               </div>
 
               <div>
-                <h3 className="label text-sand-600">Dirección</h3>
+                <h3 className="label text-sand-500">Dirección</h3>
                 <ul className="mt-3 space-y-1.5 text-[13px] text-sand-500">
                   {contact.direcciones.map((linea) => (
                     <li key={linea} className="whitespace-pre-line leading-relaxed">
@@ -67,7 +67,7 @@ export function Footer() {
           <Rise delay={160}>
             <div className="flex flex-col gap-7">
               <div>
-                <h3 className="label text-sand-600">Contacto</h3>
+                <h3 className="label text-sand-500">Contacto</h3>
                 <a
                   href={contact.telefonoHref}
                   className="nav-link mt-2.5 inline-block font-display text-[1.15rem] text-sand-100 transition-colors duration-400 hover:text-sand-50"
@@ -100,7 +100,7 @@ export function Footer() {
 
         <div className="mt-14 h-px w-full bg-sand-100/8" />
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[12px] text-sand-700 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[12px] text-sand-500 sm:flex-row sm:items-center">
           <p>© {year} Tu Quiebra. Todos los derechos reservados.</p>
           <a
             href={site.estudio}

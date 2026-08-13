@@ -61,7 +61,7 @@ export function SolutionsGrid() {
               <span className="text-[11px] text-sand-600">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-8 font-display text-[1.2rem] uppercase text-sand-100">{service.title}</h3>
               <p className="mt-4 flex-1 text-[13.5px] leading-relaxed text-sand-500">{service.text}</p>
-              <Link href={service.href} className="mt-7 text-[11px] uppercase tracking-[.16em] text-sand-300 group-hover:text-sand-50">Saber más →</Link>
+              <Link href={service.href} className="mt-5 inline-flex min-h-11 items-center text-[11px] uppercase tracking-[.16em] text-sand-300 group-hover:text-sand-50">Saber más →</Link>
             </article>
           ))}
         </div>

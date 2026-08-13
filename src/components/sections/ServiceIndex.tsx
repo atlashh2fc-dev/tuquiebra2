@@ -103,7 +103,7 @@ export function ServiceIndex({ hideHeading = false }: { hideHeading?: boolean })
 
             <Rise delay={280}>
               <div className="mt-7 max-w-xs">
-                <p className="text-[12.5px] leading-relaxed text-sand-600">
+                <p className="text-[12.5px] leading-relaxed text-sand-500">
                   Cada procedimiento de la Ley 20.720 responde a una situación
                   distinta.
                 </p>

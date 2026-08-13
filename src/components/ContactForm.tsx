@@ -12,7 +12,7 @@ const inputCls =
   "peer w-full rounded-[2px] border border-sand-100/12 bg-sand-100/3 px-4 pb-2.5 pt-6 text-[14px] text-sand-100 outline-none transition-colors duration-400 placeholder:text-transparent hover:border-sand-100/22 focus:border-sand-200/50 focus:bg-sand-100/6";
 
 const labelCls =
-  "pointer-events-none absolute left-4 top-4 origin-left text-[13px] text-sand-600 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:top-2 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-[0.18em] peer-focus:text-sand-400 peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-[10px] peer-[&:not(:placeholder-shown)]:uppercase peer-[&:not(:placeholder-shown)]:tracking-[0.18em] peer-[&:not(:placeholder-shown)]:text-sand-400";
+  "pointer-events-none absolute left-4 top-4 origin-left text-[13px] text-sand-500 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] peer-focus:top-2 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-[0.18em] peer-focus:text-sand-300 peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-[10px] peer-[&:not(:placeholder-shown)]:uppercase peer-[&:not(:placeholder-shown)]:tracking-[0.18em] peer-[&:not(:placeholder-shown)]:text-sand-300";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;

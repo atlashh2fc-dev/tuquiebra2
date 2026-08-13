@@ -159,7 +159,7 @@ export function LeySection({ service }: { service: Service }) {
                     <h3 className="mt-4 font-display text-[1.02rem] leading-snug text-sand-100">
                       {h.title}
                     </h3>
-                    <p className="mt-3 text-[13px] leading-relaxed text-sand-600">
+                    <p className="mt-3 text-[13px] leading-relaxed text-sand-500">
                       {h.description}
                     </p>
                   </div>
@@ -193,7 +193,7 @@ export function ServiceBenefits({ service }: { service: Service }) {
                 <h3 className="font-display text-[1.15rem] leading-snug text-sand-100 lg:text-[1.25rem]">
                   {b.title}
                 </h3>
-                <p className="col-start-2 text-[13px] leading-relaxed text-sand-600 lg:col-start-3">
+                <p className="col-start-2 text-[13px] leading-relaxed text-sand-500 lg:col-start-3">
                   {b.description}
                 </p>
               </div>

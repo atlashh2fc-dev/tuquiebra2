@@ -151,7 +151,7 @@ export default async function BlogPostPage({
                   {post.date}
                 </time>
                 <span className="h-3 w-px bg-sand-100/12" aria-hidden="true" />
-                <span className="label text-sand-600">
+                <span className="label text-sand-500">
                   Tiempo de lectura: {post.readingTime}
                 </span>
               </div>

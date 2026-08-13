@@ -46,7 +46,7 @@ export default function BlogPage() {
                     <div>
                       <time
                         dateTime={post.dateISO}
-                        className="label block text-sand-600"
+                        className="label block text-sand-500"
                       >
                         {post.date}
                       </time>
@@ -64,7 +64,7 @@ export default function BlogPage() {
 
                     <div className="space-y-2">
                       {post.cardExcerpt.map((line) => (
-                        <p key={line} className="text-[13px] leading-relaxed text-sand-600">
+                        <p key={line} className="text-[13px] leading-relaxed text-sand-500">
                           {line}
                         </p>
                       ))}

@@ -16,7 +16,7 @@ const facts = [
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-graphite-900 pt-[calc(var(--header-h)+56px)] lg:pt-[calc(var(--header-h)+84px)]">
+    <section className="relative isolate overflow-hidden bg-graphite-900 pt-[calc(var(--header-h)+32px)] lg:pt-[calc(var(--header-h)+84px)]">
       <Image
         src="/images/hero-architecture.jpg"
         alt=""
@@ -54,7 +54,7 @@ export function Hero() {
         20
       </span>
 
-      <div className="container-x relative z-10 grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20 lg:pb-20">
+      <div className="container-x relative z-10 grid gap-0 pb-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-20 lg:pb-20">
         <div className="max-w-3xl">
           <Rise>
             <span className="label inline-flex items-center gap-2.5 rounded-[2px] border border-sand-100/10 bg-sand-100/4 px-3 py-2 text-sand-400">
@@ -66,16 +66,16 @@ export function Hero() {
           <TextReveal
             as="h1"
             lines={hero.titleLines}
-            className="mt-7 font-display text-display text-sand-100"
+            className="mt-5 font-display text-display text-sand-100 lg:mt-7"
             lineClassName="[&:last-child>span]:text-sand-300"
             delay={80}
             stagger={110}
           />
 
-          <div className="rule-fade mt-7 w-28" />
+          <div className="rule-fade mt-5 w-28 lg:mt-7" />
 
           <Rise delay={300}>
-            <p className="mt-6 font-display text-[1.35rem] text-sand-200 lg:text-[1.6rem]">
+            <p className="mt-4 font-display text-[1.25rem] text-sand-200 lg:mt-6 lg:text-[1.6rem]">
               Hay una solución legal.
             </p>
           </Rise>
@@ -87,7 +87,7 @@ export function Hero() {
           </Rise>
 
           <Rise delay={420}>
-            <ul className="mt-8 flex max-w-xl flex-wrap gap-x-7 gap-y-2.5">
+            <ul className="mt-6 flex max-w-xl flex-wrap gap-x-7 gap-y-2.5 lg:mt-8">
               {hero.bullets.map((b) => (
                 <li key={b} className="flex items-center gap-2.5 text-[13px] text-sand-300">
                   <span className="h-px w-3 bg-sand-600" aria-hidden="true" />
@@ -98,7 +98,7 @@ export function Hero() {
           </Rise>
 
           <Rise delay={500}>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-10">
               <ButtonLink href={hero.primaryCta.href} size="lg">
                 {hero.primaryCta.label}
               </ButtonLink>
@@ -118,14 +118,14 @@ export function Hero() {
         </div>
 
         {/* Columna de datos */}
-        <Rise delay={560} className="lg:border-l lg:border-sand-100/8 lg:pl-8">
+        <Rise delay={560} className="hidden lg:block lg:border-l lg:border-sand-100/8 lg:pl-8">
           <div className="flex flex-col gap-7">
             {facts.map((f) => (
               <div key={f.value}>
                 <div className="font-display text-[1.75rem] leading-none text-sand-200">
                   {f.value}
                 </div>
-                <p className="mt-2 max-w-[15rem] text-[12px] leading-relaxed text-sand-600">
+                <p className="mt-2 max-w-[15rem] text-[12px] leading-relaxed text-sand-500">
                   {f.label}
                 </p>
               </div>
@@ -134,7 +134,7 @@ export function Hero() {
             <div className="h-px w-full bg-sand-100/8" />
 
             <div>
-              <p className="label text-sand-600">Contacto directo</p>
+              <p className="label text-sand-500">Contacto directo</p>
               <a
                 href={contact.movilHref}
                 className="nav-link mt-2.5 inline-block text-[14px] text-sand-200 transition-colors duration-400 hover:text-sand-50"
@@ -146,8 +146,8 @@ export function Hero() {
         </Rise>
       </div>
 
-      <div className="container-x relative z-10 pb-8">
-        <p className="border-t border-sand-100/8 pt-6 text-[12px] text-sand-500">
+      <div className="container-x relative z-10 pb-6 lg:pb-8">
+        <p className="border-t border-sand-100/8 pt-4 text-[12px] text-sand-400 lg:pt-6 lg:text-sand-500">
           Abogados especialistas en insolvencia, litigación y defensa de deudores.
         </p>
       </div>

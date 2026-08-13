@@ -39,7 +39,7 @@ export function PrimerNivel() {
                 <h3 className="mt-6 text-[11px] uppercase tracking-[0.18em] text-sand-300">
                   {item.title}
                 </h3>
-                <p className="mt-4 text-[13px] leading-relaxed text-sand-600">
+                <p className="mt-4 text-[13px] leading-relaxed text-sand-500">
                   {item.description}
                 </p>
               </div>

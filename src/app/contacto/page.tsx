@@ -24,7 +24,7 @@ function InfoRow({
 }) {
   return (
     <div className="border-t border-sand-100/8 py-5">
-      <p className="label text-sand-600">{label}</p>
+      <p className="label text-sand-500">{label}</p>
       {href ? (
         <a
           href={href}

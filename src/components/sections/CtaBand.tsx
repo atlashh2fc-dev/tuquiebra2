@@ -51,7 +51,7 @@ export function CtaBand({
       <BaseGrid fade="radial-gradient(80% 100% at 50% 100%, #000, transparent 72%)" />
       <div className="container-x relative flex flex-col justify-between gap-9 lg:flex-row lg:items-end">
         <div>
-          <span className="label text-sand-600">Siguiente paso</span>
+          <span className="label text-sand-500">Siguiente paso</span>
           <TextReveal
             lines={[title]}
             className="mt-4 max-w-2xl font-display text-title text-sand-100"

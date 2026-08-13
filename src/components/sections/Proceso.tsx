@@ -143,7 +143,7 @@ function Station({
             {paso.title}
           </h3>
         </div>
-        <p className="mt-3.5 max-w-xl text-[13.5px] leading-relaxed text-sand-600">
+        <p className="mt-3.5 max-w-xl text-[13.5px] leading-relaxed text-sand-500">
           {paso.description}
         </p>
       </motion.div>
