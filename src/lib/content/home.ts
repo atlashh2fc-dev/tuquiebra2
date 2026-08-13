@@ -1,174 +1,107 @@
-/**
- * Contenido de la página de inicio.
- * TEXTO LITERAL del sitio vigente https://tuquiebra.cl/ — no debe alterarse.
- */
-
 export const hero = {
-  titleLines: ["Te ayudamos a declarar tu", "empresa en quiebra"],
+  titleLines: ["¿Las deudas se convirtieron", "en un problema?"],
   subtitle:
-    "Nuestro equipo de abogados especialistas en quiebras está listo para brindarte asesoría legal experta.",
-  bullets: [
-    "Liquidación voluntaria",
-    "Liquidación forzosa",
-    "Reorganización",
-    "Tercería de bienes",
-  ],
-  primaryCta: { label: "SOLICITAR ASESORIA", href: "/contacto" },
-  whatsappCta: { label: "WHATSAPP" },
+    "Ayudamos a personas y empresas a enfrentar problemas de endeudamiento, cobranza e insolvencia. Analizamos tu situación y determinamos la mejor estrategia legal para resolverla.",
+  bullets: ["Liquidación", "Renegociación", "Reorganización", "Defensa judicial", "Embargos y tercerías"],
+  primaryCta: { label: "EVALUAR MI CASO", href: "/contacto" },
+  whatsappCta: { label: "HABLAR POR WHATSAPP" },
 } as const;
 
-export const servicesSection = {
-  eyebrow: "NUESTROS SERVICIOS",
-  title: "DESCUBRE CÓMO TE PODEMOS AYUDAR",
-  cta: "MÁS INFORMACIÓN",
-} as const;
+export const problems = [
+  "No puedo pagar mis deudas",
+  "Me están demandando",
+  "Me están embargando",
+  "Tengo deudas bancarias o comerciales",
+  "Mi empresa tiene problemas de liquidez",
+  "Quiero cerrar una empresa endeudada",
+  "Quiero reorganizar mi empresa",
+  "Quiero renegociar mis deudas",
+  "Embargaron bienes que no corresponden al deudor",
+] as const;
 
-export const midCta = {
-  title: "CONVERSEMOS SOBRE TU CASO",
-  subtitle: "REALIZA TU CONSULTA Y RECIBE NUESTRA ORIENTACIÓN",
-  cta: { label: "SOLICITAR ASESORÍA", href: "/contacto" },
-} as const;
+export const audiences = [
+  {
+    label: "PERSONAS",
+    title: "¿Tienes deudas que ya no puedes manejar?",
+    description: "Analizamos tu situación económica, tus deudas, cobranzas y procedimientos judiciales para determinar qué alternativas legales existen.",
+    services: ["Renegociación de deudas", "Liquidación de Persona Deudora", "Defensa frente a cobranzas", "Embargos y tercerías", "Prescripción y otras defensas"],
+    href: "/quiebra-personal",
+    cta: "VER SOLUCIONES PARA PERSONAS",
+  },
+  {
+    label: "EMPRESAS",
+    title: "¿Tu empresa está enfrentando una crisis financiera?",
+    description: "Analizamos su endeudamiento, activos, pasivos, juicios y viabilidad para determinar si corresponde reorganizar, liquidar o defender sus intereses.",
+    services: ["Reorganización empresarial", "Liquidación voluntaria", "Defensa frente a liquidación forzosa", "Reestructuración de pasivos", "Defensa judicial"],
+    href: "/quiebra-empresa",
+    cta: "VER SOLUCIONES PARA EMPRESAS",
+  },
+] as const;
 
-export type BenefitTab = {
-  id: string;
-  label: string;
-  items: { title: string; description: string }[];
-};
+export const solutions = [
+  { title: "Renegociación de deudas", text: "Análisis, preparación y acompañamiento para Personas Deudoras que buscan nuevas condiciones para enfrentar sus obligaciones.", href: "/renegociacion-deudas" },
+  { title: "Liquidación de personas", text: "Evaluamos antecedentes, patrimonio, obligaciones y riesgos antes de iniciar el procedimiento judicial correspondiente.", href: "/liquidacion-persona" },
+  { title: "Liquidación de empresas", text: "Cuando una empresa dejó de ser viable, evaluamos y tramitamos su liquidación conforme a la Ley N.º 20.720.", href: "/liquidacion-empresa" },
+  { title: "Reorganización de empresas", text: "Reestructuración de activos y pasivos para empresas viables que buscan continuar operando y acordar con sus acreedores.", href: "/reorganizacion-empresa" },
+  { title: "Defensa judicial de deudores", text: "Analizamos las defensas disponibles frente a demandas, cobranzas ejecutivas y otras acciones judiciales.", href: "/defensa-deudores" },
+  { title: "Embargos y tercerías", text: "Defendemos derechos sobre bienes embargados o afectados por obligaciones que corresponden a otro deudor.", href: "/embargos" },
+  { title: "Liquidación forzosa", text: "Representación frente a solicitudes promovidas por acreedores, evaluando defensas y alternativas en cada caso.", href: "/liquidacion-forzosa" },
+] as const;
 
+export const distinctions = [
+  ["Si eres persona natural", "Puede existir una alternativa de renegociación, liquidación o defensa judicial."],
+  ["Si desarrollas actividad empresarial", "Primero debemos determinar tu calidad jurídica y luego evaluar las alternativas concursales."],
+  ["Si tienes una empresa viable", "Puede ser posible reorganizar sus pasivos y continuar operando."],
+  ["Si la empresa dejó de ser viable", "Puede corresponder evaluar su liquidación."],
+  ["Si ya existe una demanda o embargo", "Pueden existir defensas judiciales independientes o complementarias."],
+] as const;
+
+export const outcomes = [
+  ["Recuperar el control", "Que conozcas tu situación y las alternativas legales disponibles."],
+  ["Detener el crecimiento del problema", "Actuar antes de que nuevas cobranzas, intereses o procedimientos hagan más compleja la situación."],
+  ["Ordenar tus deudas", "Evaluar mecanismos para renegociar, reorganizar o enfrentar ordenadamente las obligaciones."],
+  ["Cerrar una etapa", "Cuando corresponda, utilizar los procedimientos concursales disponibles para resolver una situación de insolvencia."],
+  ["Defender tu patrimonio y tus derechos", "Ejercer las defensas que legalmente procedan frente a demandas, embargos o actuaciones de acreedores."],
+] as const;
+
+// Contenido de compatibilidad para las vistas históricas de servicios.
+export const servicesSection = { eyebrow: "SERVICIOS", title: "SOLUCIONES LEGALES", cta: "MÁS INFORMACIÓN" } as const;
 export const benefits = {
-  eyebrow: "BENEFICIOS",
-  titleLines: ["¿QÚE PUEDES LOGRAR CON", "NUESTROS SERVICIOS?"],
-  tabs: [
-    {
-      id: "reorganizacion",
-      label: "REORGANIZACIÓN",
-      items: [
-        {
-          title: "CONTINUIDAD EMPRESARIAL",
-          description:
-            "Evita la quiebra y permite la continuidad operativa de tu empresa.",
-        },
-        {
-          title: "PROTECCIÓN LEGAL",
-          description:
-            "Evita quiebras, demandas y desalojos, manteniendo contratos vigentes y suspendiendo procesos legales.",
-        },
-        {
-          title: "CONSERVACIÓN DE DERECHOS COMERCIALES",
-          description:
-            "Continuidad de derechos en registros y licitaciones. Protección inicial de 90 días, ampliable con apoyo de acreedores.",
-        },
-      ],
-    },
-    {
-      id: "terceria-de-bienes",
-      label: "TERCERÍA DE BIENES",
-      items: [
-        {
-          title: "PROTECCIÓN DE BIENES",
-          description:
-            "Brinda protección completa a los bienes del tercero y libera de responsabilidades financieras indebidas.",
-        },
-        {
-          title: "LIBERACIÓN DE RESPONSABILIDAD",
-          description:
-            "Al demostrar que los bienes no son del deudor, el tercero queda exento de cualquier responsabilidad financiera relacionada con la deuda.",
-        },
-        {
-          title: "AMPARO LEGAL",
-          description:
-            "Proporciona un amparo legal sólido para personas ajenas a una deuda que desean evitar que sus bienes sean embargados injustamente.",
-        },
-      ],
-    },
-    {
-      id: "liquidacion-voluntaria",
-      label: "LIQUIDACIÓN VOLUNTARIA",
-      items: [
-        {
-          title: "ELIMINACIÓN DE DEUDAS",
-          description:
-            "Liberación de las cargas financieras que te permiten recuperar tu estabilidad económica.",
-        },
-        {
-          title: "SALIR DEL INFORME ‘DICOM’",
-          description:
-            "Supresión de registros negativos, lo que te da una segunda oportunidad para acceder a servicios financieros.",
-        },
-        {
-          title: "RE-HABILITACIÓN FINANCIERA",
-          description:
-            "Restauración de tu salud financiera, permitiéndote volver a empezar en mejores condiciones.",
-        },
-      ],
-    },
-  ] satisfies BenefitTab[],
+  eyebrow: "OBJETIVOS",
+  titleLines: ["RESULTADOS QUE BUSCAMOS"],
+  tabs: [{ id: "evaluacion", label: "EVALUACIÓN", items: outcomes.map(([title, description]) => ({ title, description })) }],
 } as const;
 
 export const estudio = {
-  eyebrow: "NUESTRO ESTUDIO",
+  eyebrow: "QUIÉNES RESPONDEN",
+  title: "ABOGADOS QUE SE HACEN CARGO DEL PROBLEMA",
   paragraphs: [
-    "En este espacio, tendrás todo lo que requieres para llevar a cabo tus liquidaciones de forma ágil, precisa y confiable.",
-    "Nuestro equipo de abogados especialistas en quiebras de empresas está comprometido a brindarte el mejor servicio, guiándote en cada paso del proceso para lograr resultados óptimos.",
-    "Trabajamos con un enfoque personalizado, adaptándonos a las necesidades específicas de cada cliente. Nuestra misión es facilitar tus trámites y brindarte soluciones a medida.",
+    "TuQuiebra.cl es una unidad especializada respaldada por Barba Gonella & Cía.",
+    "Nuestro equipo analiza cada caso desde la insolvencia, la litigación y la defensa de deudores. No ofrecemos una única respuesta para todos: definimos la estrategia a partir de tus antecedentes.",
   ],
-  cta: { label: "SOLICITAR ASESORÍA", href: "/contacto" },
-  teamLink: { label: "¡Conoce a nuestro equipo!" },
-  image: "/images/plates/estudio.png",
+  cta: { label: "EVALUAR MI CASO", href: "/contacto" },
+  teamLink: { label: "Conoce al equipo" },
+  image: "/images/estudio.png",
 } as const;
 
-export type Faq = { question: string; answer: string[] };
-
+export type Faq = { question: string; answer: string[]; href: string };
 export const faq = {
   eyebrow: "PREGUNTAS FRECUENTES",
-  title: "CONOCE LAS RESPUESTAS A LAS CONSULTAS MÁS COMUNES",
-  cta: { label: "SOLICITAR ASESORÍA", href: "/contacto" },
+  title: "RESPUESTAS PARA TOMAR UNA DECISIÓN INFORMADA",
+  cta: { label: "EVALUAR MI CASO", href: "/contacto" },
   items: [
-    {
-      question:
-        "¿Cuáles son las señales comunes de que mi situación financiera podría requerir asistencia legal?",
-      answer: [
-        "Es fundamental estar atento a signos de advertencia, como la incapacidad de pagar tus deudas de manera oportuna, amenazas de demandas, embargos de bienes, o un crecimiento insostenible de deudas e intereses. Cuando enfrentas estas situaciones, es prudente buscar asesoramiento legal para evaluar tus opciones y proteger tus intereses financieros. Un abogado especialista en quiebras puede ayudarte a entender tus derechos y responsabilidades, y a considerar estrategias para mitigar riesgos legales.",
-        "Si requieres ayuda para enfrentar una situación financiera crítica, no dudes en contactarnos.",
-      ],
-    },
-    {
-      question:
-        "¿Cuáles son los beneficios de contar con representación legal en asuntos financieros y de quiebra?",
-      answer: [
-        "La representación legal en asuntos financieros y de quiebra ofrece numerosos beneficios. Un abogado especializado puede brindarte orientación y asesoramiento experto en la toma de decisiones críticas, lo que te permite entender tus derechos, responsabilidades y opciones legales de manera más clara. Además, un abogado puede ayudarte a negociar con acreedores, evitar demandas y pérdida de activos, y en el caso de empresas, facilitar procesos de reorganización que permitan la continuidad de la operación. La representación legal sólida y efectiva puede ser una pieza fundamental para superar situaciones financieras difíciles con éxito y minimizar riesgos legales.",
-        "Si buscas asesoría y representación legal experta, somos lo que estás buscando.",
-      ],
-    },
-    {
-      question: "¿Una empresa se puede declarar en quiebra?",
-      answer: [
-        "Sí, una empresa puede declararse en quiebra cuando enfrenta dificultades financieras que le impiden cumplir con sus deudas. Este proceso puede implicar la liquidación de activos para pagar a los acreedores o la reorganización bajo protección legal, permitiendo a la empresa continuar operando mientras trabaja en un plan de pago de deudas. Antes de tomar esta decisión, es esencial buscar asesoramiento de abogados especialistas en quiebras de empresas, debido a las implicaciones legales y financieras significativas que conlleva este procedimiento.",
-        "Si necesitas ayuda para declarar tu empresa en quiebra y librarte de las deudas, contáctanos.",
-      ],
-    },
-    {
-      question:
-        "¿Qué pasos iniciales debo tomar si enfrento dificultades financieras en mi empresa?",
-      answer: [
-        "Cuando una empresa se enfrenta a dificultades financieras, los primeros pasos son críticos. La evaluación de la situación financiera actual es esencial, lo que implica analizar deudas, activos, ingresos y gastos. Luego, buscar asesoramiento legal es aconsejable para determinar las opciones disponibles y sus implicaciones. Un abogado especialista en quiebras de empresas puede ayudar a diseñar un plan de acción, que podría incluir la reestructuración de deudas, la negociación con acreedores o la consideración de estrategias legales para proteger activos.",
-        "Para obtener orientación experta para sacar a tu empresa de las dificultades financieras, contáctanos sin compromiso.",
-      ],
-    },
-    {
-      question:
-        "¿Cúales son los riesgos legales de no abordar adecuadamente una crisis financiera?",
-      answer: [
-        "Cuando una empresa se enfrenta a dificultades financieras, los primeros pasos son críticos. La evaluación de la situación financiera actual es esencial, lo que implica analizar deudas, activos, ingresos y gastos. Luego, buscar asesoramiento legal es aconsejable para determinar las opciones disponibles y sus implicaciones. Un abogado especialista en quiebras de empresas puede ayudar a diseñar un plan de acción, que podría incluir la reestructuración de deudas, la negociación con acreedores o la consideración de estrategias legales para proteger activos.",
-        "Para obtener orientación experta para sacar a tu empresa de las dificultades financieras, contáctanos sin compromiso.",
-      ],
-    },
+    { question: "¿Qué pasa si no puedo pagar mis deudas?", answer: ["Conviene revisar cuanto antes el tipo de deuda, tu patrimonio, ingresos y si existen cobranzas judiciales. Según los antecedentes, puede haber alternativas de renegociación, liquidación o defensa."], href: "/defensa-deudores" },
+    { question: "¿Puedo declararme en quiebra como persona natural?", answer: ["La Ley N.º 20.720 contempla procedimientos para Personas Deudoras. La alternativa adecuada depende, entre otros factores, de tu calidad jurídica, obligaciones y patrimonio."], href: "/quiebra-personal" },
+    { question: "¿Qué diferencia existe entre renegociar y liquidar mis deudas?", answer: ["La renegociación busca acordar nuevas condiciones de pago; la liquidación es un procedimiento concursal que considera la realización de bienes. Sus requisitos y consecuencias son distintos."], href: "/renegociacion-deudas" },
+    { question: "¿Puedo liquidarme si tengo bienes?", answer: ["Tener bienes no impide por sí solo evaluar una liquidación, pero su tratamiento y los riesgos deben analizarse antes de iniciar cualquier procedimiento."], href: "/liquidacion-persona" },
+    { question: "¿Qué ocurre con mi casa o mi vehículo?", answer: ["Depende de la titularidad, gravámenes, procedimiento aplicable y demás antecedentes. No es responsable prometer protección sin una revisión particular."], href: "/liquidacion-persona" },
+    { question: "¿Qué pasa si ya me demandaron o me están embargando?", answer: ["Los plazos judiciales importan. Deben revisarse la demanda, la notificación, el título y los bienes afectados para determinar qué defensas proceden."], href: "/embargos" },
+    { question: "¿Qué sucede si embargan bienes de otra persona?", answer: ["El dueño o poseedor afectado puede tener acciones de tercería para hacer valer sus derechos. La prueba disponible y el estado del juicio son determinantes."], href: "/tercerias" },
+    { question: "¿Puedo liquidar una empresa que no tiene bienes?", answer: ["La falta de bienes es un antecedente relevante, pero no reemplaza el análisis de requisitos, deudas, documentación, operaciones y eventuales responsabilidades."], href: "/liquidacion-empresa" },
+    { question: "¿Qué diferencia existe entre reorganización y liquidación?", answer: ["La reorganización busca reestructurar una empresa viable; la liquidación busca realizar sus bienes para propender al pago de acreedores cuando la continuidad ya no resulta viable."], href: "/reorganizacion-empresa" },
+    { question: "¿Cuánto demora un procedimiento y qué documentos necesito?", answer: ["Los tiempos varían según el procedimiento, tribunal, acreedores y complejidad. Para comenzar sirven contratos, cartolas de deuda, demandas, antecedentes de bienes, ingresos y contabilidad disponible."], href: "/contacto" },
   ] satisfies Faq[],
 } as const;
 
-export const finalCta = {
-  title: "¿REQUIERES LA ASESORÍA DE NUESTRO ESTUDIO?",
-  subtitle:
-    "Contáctanos y encuentra soluciones efectivas para tus problemas financieros.",
-  cta: { label: "CONTACTAR", href: "/contacto" },
-} as const;
+export const midCta = { title: "ANTES DE TOMAR UNA DECISIÓN, EVALUEMOS TU SITUACIÓN", subtitle: "No necesitas saber qué procedimiento corresponde. Nosotros lo determinamos contigo.", cta: { label: "QUIERO UNA EVALUACIÓN", href: "/contacto" } } as const;
+export const finalCta = { title: "CUÉNTANOS QUÉ ESTÁ PASANDO", subtitle: "Con algunos antecedentes podemos entender mejor tu situación antes de contactarte.", cta: { label: "EVALUAR MI CASO", href: "/contacto" } } as const;

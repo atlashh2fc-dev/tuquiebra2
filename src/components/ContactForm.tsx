@@ -121,41 +121,28 @@ export function ContactForm() {
         </div>
 
         <div className="relative">
-          <input
-            id="empresa"
-            name="empresa"
-            type="text"
-            placeholder=" "
-            autoComplete="organization"
-            className={inputCls}
-          />
-          <label htmlFor="empresa" className={labelCls}>
-            {contacto.form.fields.empresa}
-          </label>
+          <label htmlFor="tipo" className="label mb-2.5 block text-sand-500">{contacto.form.fields.tipo}</label>
+          <select id="tipo" name="tipo" required defaultValue="" className="w-full appearance-none rounded-[2px] border border-sand-100/12 bg-sand-100/3 px-4 py-3.5 text-[14px] text-sand-100 outline-none">
+            <option value="" disabled>Selecciona una opción</option>
+            {contacto.form.tipos.map((s) => <option key={s} value={s} className="bg-graphite-850">{s}</option>)}
+          </select>
+          <FieldError message={state.fieldErrors?.tipo} />
         </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="servicio" className="label mb-2.5 block text-sand-500">
-            {contacto.form.fields.servicio}
-          </label>
-          <select
-            id="servicio"
-            name="servicio"
-            required
-            defaultValue=""
-            className="w-full appearance-none rounded-[2px] border border-sand-100/12 bg-sand-100/3 px-4 py-3.5 text-[14px] text-sand-100 outline-none transition-colors duration-400 hover:border-sand-100/22 focus:border-sand-200/50"
-          >
-            <option value="" disabled>
-              Selecciona una opción
-            </option>
-            {contacto.form.servicios.map((s) => (
-              <option key={s} value={s} className="bg-graphite-850">
-                {s}
-              </option>
-            ))}
-          </select>
-          <FieldError message={state.fieldErrors?.servicio} />
+        <div className="relative">
+          <input id="deuda" name="deuda" type="text" required placeholder=" " inputMode="numeric" className={inputCls} />
+          <label htmlFor="deuda" className={labelCls}>{contacto.form.fields.deuda}</label>
+          <FieldError message={state.fieldErrors?.deuda} />
         </div>
+
+        {(["demandas", "embargos"] as const).map((field) => <div key={field}>
+          <label htmlFor={field} className="label mb-2.5 block text-sand-500">{contacto.form.fields[field]}</label>
+          <select id={field} name={field} required defaultValue="" className="w-full appearance-none rounded-[2px] border border-sand-100/12 bg-sand-100/3 px-4 py-3.5 text-[14px] text-sand-100 outline-none">
+            <option value="" disabled>Selecciona una opción</option>
+            {contacto.form.opciones.map((s) => <option key={s} value={s} className="bg-graphite-850">{s}</option>)}
+          </select>
+          <FieldError message={state.fieldErrors?.[field]} />
+        </div>)}
 
         <div className="relative sm:col-span-2">
           <textarea

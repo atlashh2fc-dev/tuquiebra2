@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { services } from "@/lib/content/services";
 import { posts } from "@/lib/content/blog";
 import { site } from "@/lib/site";
+import { landings } from "@/lib/content/landings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -27,5 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...postRoutes];
+  const landingRoutes = landings.map((page) => ({
+    url: `${site.url}/${page.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...landingRoutes, ...serviceRoutes, ...postRoutes];
 }

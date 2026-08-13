@@ -5,16 +5,16 @@
 
 export const contacto = {
   legacyPath: "/contacto_",
-  title: "Trabajemos juntos para la recuperación financiera de tu empresa.",
+  title: "Cuéntanos qué está pasando",
   subtitle:
-    "Contáctanos hoy, y asegura el futuro de tu negocio de la mano de abogados expertos!",
+    "Con algunos antecedentes podemos entender mejor tu situación antes de contactarte.",
   kicker:
-    "Contáctanos ahora y da el primer paso hacia tu recuperación financiera",
+    "Personas y empresas · Atención confidencial",
   metaTitle: "Contacto | Tu Quiebra",
   metaDescription:
-    "Contáctanos hoy y asegura el futuro de tu negocio de la mano de abogados expertos en quiebras e insolvencia.",
+    "Solicita una evaluación legal de tus deudas, demandas, embargos o problemas de insolvencia.",
   form: {
-    submit: "ENVIAR CONSULTA",
+    submit: "QUIERO QUE EVALÚEN MI CASO",
     submitting: "ENVIANDO…",
     successTitle: "Consulta recibida",
     successBody:
@@ -25,16 +25,13 @@ export const contacto = {
       nombre: "Nombre y apellido",
       email: "Correo electrónico",
       telefono: "Teléfono",
-      empresa: "Empresa (opcional)",
-      servicio: "Servicio de interés",
+      tipo: "¿Eres persona o empresa?",
+      deuda: "Monto aproximado total de las deudas",
+      demandas: "¿Existen demandas actualmente?",
+      embargos: "¿Existen embargos?",
       mensaje: "Cuéntanos brevemente tu caso",
     },
-    servicios: [
-      "Liquidación Voluntaria",
-      "Liquidación Forzosa",
-      "Reorganización de Empresas",
-      "Tercerías de Bienes",
-      "Otro / No estoy seguro",
-    ],
+    tipos: ["Persona", "Empresa", "No estoy seguro"],
+    opciones: ["Sí", "No", "No estoy seguro"],
   },
 } as const;

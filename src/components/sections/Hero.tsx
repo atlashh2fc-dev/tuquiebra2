@@ -10,8 +10,8 @@ import { BaseGrid, SpotlightGrid } from "@/components/motion/Spotlight";
 
 /* Columna lateral de datos: densidad informativa en vez de claims vacíos. */
 const facts = [
-  { value: "20.720", label: "Ley de reorganización y liquidación de empresas" },
-  { value: "04", label: "Sedes: Santiago, Antofagasta, Rancagua y Viña del Mar" },
+  { value: "PERSONAS", label: "Renegociación, liquidación y defensa judicial" },
+  { value: "EMPRESAS", label: "Reorganización, liquidación y litigación" },
 ];
 
 export function Hero() {
@@ -59,7 +59,7 @@ export function Hero() {
           <Rise>
             <span className="label inline-flex items-center gap-2.5 rounded-[2px] border border-sand-100/10 bg-sand-100/4 px-3 py-2 text-sand-400">
               <span className="h-1 w-1 rounded-full bg-sand-300" aria-hidden="true" />
-              Ley 20.720 · Insolvencia y reemprendimiento
+              Soluciones legales para personas y empresas con deudas
             </span>
           </Rise>
 
@@ -74,8 +74,14 @@ export function Hero() {
 
           <div className="rule-fade mt-7 w-28" />
 
+          <Rise delay={300}>
+            <p className="mt-6 font-display text-[1.35rem] text-sand-200 lg:text-[1.6rem]">
+              Hay una solución legal.
+            </p>
+          </Rise>
+
           <Rise delay={340}>
-            <p className="mt-6 max-w-xl text-lead text-pretty text-sand-500">
+            <p className="mt-4 max-w-2xl text-lead text-pretty text-sand-500">
               {hero.subtitle}
             </p>
           </Rise>
@@ -93,7 +99,7 @@ export function Hero() {
 
           <Rise delay={500}>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/contacto" size="lg">
+              <ButtonLink href={hero.primaryCta.href} size="lg">
                 {hero.primaryCta.label}
               </ButtonLink>
               <Magnetic>
@@ -138,6 +144,12 @@ export function Hero() {
             </div>
           </div>
         </Rise>
+      </div>
+
+      <div className="container-x relative z-10 pb-8">
+        <p className="border-t border-sand-100/8 pt-6 text-[12px] text-sand-500">
+          Abogados especialistas en insolvencia, litigación y defensa de deudores.
+        </p>
       </div>
 
       <div className="relative z-10 h-px w-full bg-sand-100/8" />

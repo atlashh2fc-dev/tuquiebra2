@@ -76,6 +76,13 @@ export function FaqAccordion() {
                           </p>
                         ))}
                         <Link
+                          href={item.href}
+                          tabIndex={isOpen ? 0 : -1}
+                          className="group mt-1 inline-flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sand-400 transition-colors duration-400 hover:text-sand-100"
+                        >
+                          Ver información relacionada →
+                        </Link>
+                        <Link
                           href={faq.cta.href}
                           tabIndex={isOpen ? 0 : -1}
                           className="group mt-1 inline-flex w-fit items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sand-400 transition-colors duration-400 hover:text-sand-100"

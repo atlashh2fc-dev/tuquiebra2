@@ -7,8 +7,10 @@ const schema = z.object({
   nombre: z.string().trim().min(2, "Ingresa tu nombre.").max(120),
   email: z.email("Ingresa un correo válido.").max(180),
   telefono: z.string().trim().min(6, "Ingresa un teléfono de contacto.").max(30),
-  empresa: z.string().trim().max(160).optional().or(z.literal("")),
-  servicio: z.string().trim().min(1, "Selecciona un servicio."),
+  tipo: z.string().trim().min(1, "Selecciona una opción."),
+  deuda: z.string().trim().min(1, "Indica un monto aproximado.").max(120),
+  demandas: z.string().trim().min(1, "Selecciona una opción."),
+  embargos: z.string().trim().min(1, "Selecciona una opción."),
   mensaje: z
     .string()
     .trim()
@@ -33,8 +35,10 @@ export async function enviarConsulta(
     nombre: formData.get("nombre") ?? "",
     email: formData.get("email") ?? "",
     telefono: formData.get("telefono") ?? "",
-    empresa: formData.get("empresa") ?? "",
-    servicio: formData.get("servicio") ?? "",
+    tipo: formData.get("tipo") ?? "",
+    deuda: formData.get("deuda") ?? "",
+    demandas: formData.get("demandas") ?? "",
+    embargos: formData.get("embargos") ?? "",
     mensaje: formData.get("mensaje") ?? "",
     website: formData.get("website") ?? "",
     pagina: formData.get("pagina") ?? "",
@@ -71,9 +75,9 @@ export async function enviarConsulta(
     nombre: parsed.data.nombre,
     email: parsed.data.email.toLowerCase(),
     telefono: parsed.data.telefono,
-    empresa: parsed.data.empresa || null,
-    servicio: parsed.data.servicio,
-    mensaje: parsed.data.mensaje,
+    empresa: parsed.data.tipo === "Empresa" ? "Empresa" : null,
+    servicio: `Evaluación · ${parsed.data.tipo}`,
+    mensaje: `Monto aproximado: ${parsed.data.deuda}\nDemandas: ${parsed.data.demandas}\nEmbargos: ${parsed.data.embargos}\n\n${parsed.data.mensaje}`,
     pagina: parsed.data.pagina || null,
   });
 

@@ -8,7 +8,7 @@ import { Parallax } from "@/components/motion/Parallax";
 
 export function Estudio() {
   return (
-    <section className="relative overflow-hidden bg-graphite-900 py-20 lg:py-28">
+    <section id="nosotros" className="relative overflow-hidden bg-graphite-900 py-20 lg:py-28">
       <div className="container-x">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-20">
           {/* La imagen avanza más lento que el texto al scrollear */}
@@ -33,6 +33,10 @@ export function Estudio() {
           <div className="flex flex-col gap-6 lg:pt-6">
             <Rise>
               <Eyebrow>{estudio.eyebrow}</Eyebrow>
+            </Rise>
+
+            <Rise delay={50}>
+              <h2 className="max-w-xl font-display text-title text-sand-100">{estudio.title}</h2>
             </Rise>
 
             {estudio.paragraphs.map((p, i) => (

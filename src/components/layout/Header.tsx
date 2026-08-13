@@ -11,7 +11,7 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -22,7 +22,7 @@ export function Header() {
 
   useEffect(() => {
     setOpen(false);
-    setServicesOpen(false);
+    setServicesOpen(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -70,12 +70,12 @@ export function Header() {
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setServicesOpen(true)}
-                    onMouseLeave={() => setServicesOpen(false)}
+                    onMouseEnter={() => setServicesOpen(item.label)}
+                    onMouseLeave={() => setServicesOpen(null)}
                   >
                     <Link
                       href={item.href}
-                      data-active={isActive("/servicios")}
+                      data-active={isActive(item.href)}
                       className="nav-link text-[13px] text-sand-400 transition-colors duration-400 hover:text-sand-100 data-[active=true]:text-sand-100"
                     >
                       {item.label}
@@ -84,9 +84,9 @@ export function Header() {
                     <div
                       className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-4"
                       style={{
-                        opacity: servicesOpen ? 1 : 0,
-                        visibility: servicesOpen ? "visible" : "hidden",
-                        transform: `translate(-50%, ${servicesOpen ? "0" : "-6px"})`,
+                        opacity: servicesOpen === item.label ? 1 : 0,
+                        visibility: servicesOpen === item.label ? "visible" : "hidden",
+                        transform: `translate(-50%, ${servicesOpen === item.label ? "0" : "-6px"})`,
                         transition: "opacity .4s cubic-bezier(.16,1,.3,1), transform .4s cubic-bezier(.16,1,.3,1), visibility .4s",
                       }}
                     >
@@ -130,7 +130,7 @@ export function Header() {
                 {contact.movil}
               </a>
               <ButtonLink href="/contacto" size="sm" withArrow={false} magnetic={false}>
-                Solicitar asesoría
+                Evaluar mi caso
               </ButtonLink>
             </div>
 
@@ -220,7 +220,7 @@ export function Header() {
               WhatsApp
             </ButtonLink>
             <ButtonLink href="/contacto" size="lg" magnetic={false}>
-              Solicitar asesoría
+              Evaluar mi caso
             </ButtonLink>
           </div>
         </div>

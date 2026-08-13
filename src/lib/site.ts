@@ -5,10 +5,10 @@
 
 export const site = {
   name: "Tu Quiebra",
-  legalName: "Tu Quiebra — Abogados especialistas en quiebras",
+  legalName: "Tu Quiebra — Soluciones legales para personas y empresas con deudas",
   url: "https://tuquiebra.cl",
   description:
-    "Nuestro equipo de abogados especialistas en quiebras está listo para brindarte asesoría legal experta. Liquidación voluntaria, liquidación forzosa, reorganización y tercería de bienes.",
+    "Soluciones legales para personas y empresas con problemas de endeudamiento, cobranza e insolvencia.",
   instagram: "https://www.instagram.com/tuquiebra/",
   estudio: "https://barbaycia.cl/nuestro-estudio-juridico/",
 } as const;
@@ -36,17 +36,30 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Inicio", href: "/" },
   {
-    label: "Servicios",
-    href: "/servicios",
+    label: "Personas",
+    href: "/quiebra-personal",
     children: [
-      { label: "Liquidación Voluntaria", href: "/servicios/liquidacion-voluntaria" },
-      { label: "Liquidación Forzosa", href: "/servicios/liquidacion-forzosa" },
-      { label: "Reorganización de Empresas", href: "/servicios/reorganizacion-empresarial" },
-      { label: "Tercerías de Bienes", href: "/servicios/terceria-de-bienes" },
+      { label: "Renegociación", href: "/renegociacion-deudas" },
+      { label: "Liquidación", href: "/liquidacion-persona" },
+      { label: "Defensa judicial", href: "/defensa-deudores" },
+      { label: "Embargos y tercerías", href: "/embargos" },
     ],
   },
+  {
+    label: "Empresas",
+    href: "/quiebra-empresa",
+    children: [
+      { label: "Reorganización", href: "/reorganizacion-empresa" },
+      { label: "Liquidación", href: "/liquidacion-empresa" },
+      { label: "Liquidación forzosa", href: "/liquidacion-forzosa" },
+      { label: "Defensa judicial", href: "/defensa-deudores" },
+      { label: "Embargos y tercerías", href: "/tercerias" },
+    ],
+  },
+  { label: "Nosotros", href: "/#nosotros" },
+  { label: "Preguntas", href: "/#preguntas-frecuentes" },
   { label: "Blog", href: "/blog" },
   { label: "Contacto", href: "/contacto" },
 ];

@@ -9,12 +9,14 @@ import { contact, site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Tu Quiebra | Abogados especialistas en quiebras de empresas",
+    default: "Tu Quiebra | Soluciones legales para personas y empresas con deudas",
     template: "%s | Tu Quiebra",
   },
   description: site.description,
   keywords: [
-    "abogados quiebras",
+    "abogados deudas",
+    "defensa deudores",
+    "renegociación deudas",
     "liquidación voluntaria",
     "liquidación forzosa",
     "reorganización de empresas",
@@ -28,12 +30,12 @@ export const metadata: Metadata = {
     locale: "es_CL",
     siteName: "Tu Quiebra",
     url: site.url,
-    title: "Tu Quiebra | Abogados especialistas en quiebras de empresas",
+    title: "Tu Quiebra | Soluciones legales para personas y empresas con deudas",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tu Quiebra | Abogados especialistas en quiebras de empresas",
+    title: "Tu Quiebra | Soluciones legales para personas y empresas con deudas",
     description: site.description,
   },
   robots: { index: true, follow: true },
